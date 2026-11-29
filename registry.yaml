@@ -64,6 +64,29 @@ providers:
   random:     {title: Random values, category: utility, group: utility, terraform: hashicorp/random,
                notes: "A generator makes a value only when an ExternalSecret references it (spec.dataFrom[].sourceRef.generatorRef), which writes it to a Secret. Set the ExternalSecret's refreshPolicy to CreatedOnce to keep it, as Terraform's random resources do."}
 
+# Terraform providers the Coverage page's long tail leaves out, and that can't
+# be requested (HFL-859): ones we will never build operators for, each with
+# the reason. Either another provider's kinds already cover them, or they
+# have nothing in a cluster to reconcile.
+not_requestable:
+  hashicorp/google-beta:   "Google Cloud's beta API: Google Cloud's kinds cover it"
+  hashicorp/awscc:         "AWS Cloud Control: AWS's kinds cover it"
+  Azure/azapi:             "Azure Resource Manager, generically: Azure's kinds cover it"
+  hashicorp/kubernetes:    "Kubernetes objects are KRM already"
+  hashicorp/helm:          "Kubernetes objects are KRM already"
+  gavinbunney/kubectl:     "Kubernetes objects are KRM already"
+  alekc/kubectl:           "Kubernetes objects are KRM already"
+  hashicorp/null:          "plan-time utility: nothing to reconcile"
+  hashicorp/time:          "plan-time utility: nothing to reconcile"
+  hashicorp/local:         "plan-time utility: nothing to reconcile"
+  hashicorp/external:      "plan-time utility: nothing to reconcile"
+  hashicorp/template:      "plan-time utility: nothing to reconcile"
+  hashicorp/archive:       "plan-time utility: nothing to reconcile"
+  hashicorp/http:          "plan-time utility: nothing to reconcile"
+  terraform-aws-modules/http: "plan-time utility: nothing to reconcile"
+  hashicorp/cloudinit:     "plan-time utility: nothing to reconcile"
+  hashicorp/dns:           "plan-time utility: nothing to reconcile"
+
 # Terraform types each operator's kind stands in for (High Five Labs' generated
 # kinds carry theirs in the CRD's hfl.dev/terraform annotation).
 terraform_map: terraform-map.yaml

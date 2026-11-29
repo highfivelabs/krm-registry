@@ -75,6 +75,8 @@ var tools = []tool{
 		json.RawMessage(`{"type":"object","properties":{}}`), readOnly},
 	{"get_install", "How to install an operator, as steps to run with the user: the credentials to set up first (the identity and roles it acts as at the provider), then the install commands, for the variant chosen (e.g. {\"Method\":\"High Five Labs chart\",\"Cluster\":\"GKE Autopilot\"}; choices lists them, the first is the default), the placeholders to ask the user for, how to verify, and how_to_run: the order and the confirmations to follow. An operator installed by another (Config Connector, by its operator) answers with that one (via). Name the operator by id (list_operators).",
 		json.RawMessage(`{"type":"object","properties":{"operator":{"type":"string","description":"operator id, from list_operators"},"choice":{"type":"object","additionalProperties":{"type":"string"},"description":"axis -> value, from choices"}},"required":["operator"]}`), readOnly},
+	{"get_provider_requests", "How many people have asked for Kubernetes operators for each Terraform provider the registry does not cover yet (the Request button on the Coverage page), most requested first. Answered by the hosted server only.",
+		json.RawMessage(`{"type":"object","properties":{}}`), readOnly},
 	{"get_package", "A catalog Helm chart (a Terraform module ported to KRM kinds): its upstream module, the kinds it uses, its values and outputs. Name it by id (aws/acm), package (aws-acm) or name.",
 		json.RawMessage(`{"type":"object","properties":{"package":{"type":"string"}},"required":["package"]}`), readOnly},
 }
@@ -94,6 +96,10 @@ func (r *registry) call(name string, args json.RawMessage) (any, error) {
 	switch name {
 	case "list_providers", "list_clouds": // list_clouds: the old name
 		return r.listProviders()
+	case "get_provider_requests":
+		ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+		defer cancel()
+		return r.providerRequests(ctx)
 	case "search_kinds":
 		var a searchArgs
 		if err := decode(&a); err != nil {
@@ -330,6 +336,10 @@ const maxBody = 1 << 20
 func (r *registry) httpHandler() http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
 		path := req.URL.Path
+		if strings.TrimRight(path, "/") == "/api/provider-requests" {
+			r.handleRequests(w, req)
+			return
+		}
 		isMCP := strings.TrimRight(path, "/") == "/mcp" || strings.TrimRight(path, "/") == ""
 		h := w.Header()
 		// The data is public; any origin may call it.
@@ -474,7 +484,14 @@ func main() {
 	if *port >= 0 {
 		keep = time.Duration(*ttl * float64(time.Second))
 	}
-	reg := &registry{newSource(*site, *url, keep)}
+	reg := &registry{src: newSource(*site, *url, keep)}
+	if *port >= 0 {
+		q, err := newRequestsFromEnv()
+		if err != nil {
+			log.Fatal(err)
+		}
+		reg.requests = q
+	}
 	from := *site
 	if *url != "" {
 		from = *url

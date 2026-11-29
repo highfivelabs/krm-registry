@@ -692,7 +692,7 @@ def build():
         pv["apiCoverage"] = {"total": n("resources_total"), "official": n("resources_official"), "hfl": n("resources_ours_beyond"),
                              "of": a["of"], "url": f"{op['repo']}/blob/main/docs/coverage/README.md"}
         print(f"{pid}: API coverage {pv['apiCoverage']['official'] + pv['apiCoverage']['hfl']} of {pv['apiCoverage']['total']} resources", file=sys.stderr)
-    cat = {"terraform": terraform, "generated": os.environ.get("GEN_DATE", ""), "lock": {"aso": LOCK["operators"]["aso"]["tag"], "config-connector": LOCK["operators"]["config-connector"]["tag"]}, "groups": CFG["groups"], "providers": CFG["providers"], "operators": provs,
+    cat = {"terraform": terraform, "generated": os.environ.get("GEN_DATE", ""), "lock": {"aso": LOCK["operators"]["aso"]["tag"], "config-connector": LOCK["operators"]["config-connector"]["tag"]}, "groups": CFG["groups"], "notRequestable": {k.lower(): v for k, v in (CFG.get("not_requestable") or {}).items()}, "providers": CFG["providers"], "operators": provs,
            "kinds": kinds, "charts": charts}
     nss = {p["id"]: p["namespace"] for p in provs}
     paths.qualify(kinds, nss)

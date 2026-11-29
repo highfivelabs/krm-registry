@@ -26,7 +26,7 @@ type session struct {
 }
 
 func newSession(t *testing.T) *session {
-	return &session{t: t, reg: &registry{newSource(site, "", -1)}}
+	return &session{t: t, reg: &registry{src: newSource(site, "", -1)}}
 }
 
 func (s *session) rpc(method string, params any) map[string]any {
@@ -116,7 +116,7 @@ func TestToolsList(t *testing.T) {
 	ts := s.rpc("tools/list", nil)["result"].(map[string]any)["tools"]
 	names := pluck(ts, "name")
 	sort.Strings(names)
-	eqs(t, "tools", names, []string{"get_install", "get_kind", "get_package", "kinds_for_terraform", "list_operators", "list_providers", "search_kinds"})
+	eqs(t, "tools", names, []string{"get_install", "get_kind", "get_package", "get_provider_requests", "kinds_for_terraform", "list_operators", "list_providers", "search_kinds"})
 	for _, x := range ts.([]any) {
 		tl := x.(map[string]any)
 		if tl["description"] == "" || tl["inputSchema"].(map[string]any)["type"] != "object" {
@@ -375,7 +375,7 @@ func TestStdioErrors(t *testing.T) {
 func TestSourceFailure(t *testing.T) {
 	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { http.Error(w, "down", 503) }))
 	defer up.Close()
-	reg := &registry{newSource("", up.URL, 0)}
+	reg := &registry{src: newSource("", up.URL, 0)}
 	resp := reg.handle([]byte(`{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_providers"}}`))
 	if resp.Error == nil || resp.Error.Code != -32603 {
 		t.Errorf("response = %+v", resp)
@@ -390,7 +390,7 @@ func TestURLSource(t *testing.T) {
 		http.FileServer(http.Dir(site)).ServeHTTP(w, r)
 	}))
 	defer up.Close()
-	s := &session{t: t, reg: &registry{newSource("", up.URL+"/", -1)}}
+	s := &session{t: t, reg: &registry{src: newSource("", up.URL+"/", -1)}}
 	eqs(t, "wiki", pluck(sc(s.tool("search_kinds", map[string]any{"query": "wiki"}))["kinds"], "kind"), []string{"ProjectWikiPage"})
 	eq(t, "tested", sc(s.tool("get_kind", map[string]any{"kind": "ProjectWikiPage"}))["example"].(map[string]any)["tested"], any("live"))
 	before := hits
@@ -402,7 +402,7 @@ func TestURLSource(t *testing.T) {
 }
 
 func TestHTTP(t *testing.T) {
-	srv := httptest.NewServer((&registry{newSource(site, "", 0)}).httpHandler())
+	srv := httptest.NewServer((&registry{src: newSource(site, "", 0)}).httpHandler())
 	defer srv.Close()
 	req := func(method, path string, body any, headers map[string]string) (int, http.Header, map[string]any) {
 		t.Helper()
