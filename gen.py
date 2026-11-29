@@ -691,6 +691,10 @@ def build():
         n = lambda c: sum(int(float(r.get(c) or 0)) for r in rows)
         pv["apiCoverage"] = {"total": n("resources_total"), "official": n("resources_official"), "hfl": n("resources_ours_beyond"),
                              "of": a["of"], "url": f"{op['repo']}/blob/main/docs/coverage/README.md"}
+        # Attributes, each field counted once (HFL-918), where the repository's rollup has them.
+        if rows and "attributes_distinct_total" in rows[0]:
+            pv["apiCoverage"]["attributes"] = {"total": n("attributes_distinct_total"), "official": n("attributes_distinct_official"),
+                                               "hfl": n("attributes_distinct_ours_beyond")}
         print(f"{pid}: API coverage {pv['apiCoverage']['official'] + pv['apiCoverage']['hfl']} of {pv['apiCoverage']['total']} resources", file=sys.stderr)
     cat = {"terraform": terraform, "generated": os.environ.get("GEN_DATE", ""), "lock": {"aso": LOCK["operators"]["aso"]["tag"], "config-connector": LOCK["operators"]["config-connector"]["tag"]}, "groups": CFG["groups"], "notRequestable": {k.lower(): v for k, v in (CFG.get("not_requestable") or {}).items()}, "providers": CFG["providers"], "operators": provs,
            "kinds": kinds, "charts": charts}
