@@ -115,6 +115,13 @@ type catalog struct {
 	Operators []operator        `json:"operators"`
 	Kinds     []kind            `json:"kinds"`
 	Charts    []chart           `json:"charts"`
+	// The Terraform providers the registry lists (requests.go checks a
+	// provider request against them).
+	NotRequestable map[string]string `json:"notRequestable"` // lower-cased name -> why
+	Terraform      struct {
+		Top       []struct{ Name string }          `json:"top"`
+		Providers map[string]struct{ Name string } `json:"providers"`
+	} `json:"terraform"`
 }
 
 type providerInfo struct {
@@ -307,7 +314,10 @@ func (k *kind) terraform() []string {
 
 // ---------------------------------------------------------------- the registry
 
-type registry struct{ src *source }
+type registry struct {
+	src      *source
+	requests *requests // nil: provider requests are off (requests.go)
+}
 
 // toolError is a tool's own failure (a kind not found, a bad argument):
 // the agent gets it as the tool's answer, with isError.

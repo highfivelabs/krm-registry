@@ -337,17 +337,33 @@ function copyPrompt(b){navigator.clipboard.writeText(PROMPT).then(()=>{b.textCon
 function opTable(ps){return `<table><tr><th>Operator</th><th>Provider</th><th>Publisher</th><th>Version</th><th style="text-align:right"><span title="GitHub stars of the operator's source repository">Stars<span class="src">operator repo</span></span></th><th style="text-align:right">Kinds</th></tr>${ps.map(p=>`<tr><td><a href="${hrefOf('operator-'+p.id)}"><b>${esc(p.title)}</b></a> ${tierBadge(p.tier)}${p.manages==='in-cluster'?' '+badge('runs in-cluster software','plain'):''}${p.extends?` <span class="muted">extends ${esc(OBY[p.extends].title)}</span>`:''}</td><td>${provB(p.provider)}</td><td>${esc(p.publisher)}</td><td class="mono">${esc(p.version)}${p.controllers?` <span class="muted">(${p.controllers} controllers)</span>`:''}</td><td style="text-align:right">${p.stars!=null?fmt(p.stars):''}</td><td style="text-align:right">${fmt(p.nkinds)}</td></tr>`).join('')}</table>`}
 function operatorsPage(){return `<h1>Operators</h1><div class="sub">An operator is a set of controllers and the CRDs they install, for one provider. Official operators are published by the provider itself; the others by the community or by High Five Labs. An operator may extend another, with kinds in its own API groups.</div><h2></h2>${opTable(C.operators)}`}
 function providersPage(){return `<h1>Providers</h1><div class="sub">Each cloud and vendor, with the kinds of all its operators merged by service. The bar is coverage: of the provider's whole API where we count it (Google Cloud, AWS, Azure), else of its Terraform provider's resources.</div><div class="muted" style="font-size:12.5px;margin-top:10px">${COVKEY}</div>${GROUPS.map(g=>`<h2>${esc(g.title)}</h2><div class="grid g3">${g.ps.map(provCard).join('')}</div>`).join('')}`}
-const UTIL=/^hashicorp\/(random|null|time|local|external|template|tls|archive|http|cloudinit|dns)$/i;
-let SHOWUTIL=false; // the long tail hides utility providers unless asked
 // A request for a provider: a prefilled issue on this registry's repository.
 const reqUrl=p=>'https://github.com/highfivelabs/krm-registry/issues/new?'+new URLSearchParams({title:`Provider request: ${p.name}`,labels:'provider request',
   body:`Please add Kubernetes operators for the Terraform provider ${p.name} (#${p.rank} on the Terraform Registry by downloads).\n\nThe resources I need most:\n\n- \n\nWhat I use them for:\n`});
+// Provider requests (HFL-859): one click counts a request, once per visitor and
+// provider, after Cloudflare Turnstile checks for a person. The counts come from
+// /api/provider-requests; where it is off or unreachable, Request opens a GitHub
+// issue as before. Turnstile's script loads only when someone clicks.
+let REQ=null; fetch('/api/provider-requests').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.enabled){REQ=j;if(C&&H()==='numbers')route()}}).catch(()=>{});
+const reqN=name=>REQ?(REQ.counts[name.toLowerCase()]||0):0;
+const asked=n=>n?` <span class="muted">· ${fmt(n)} asked</span>`:'';
+function reqCell(p){const gh=`<a href="${reqUrl(p)}" target="_blank" rel="noopener" title="Opens a GitHub issue asking for operators for ${esc(p.name)}">`;
+  if(!REQ) return `<span class="muted">not yet</span> · ${gh}Request</a>`;
+  return `<span class="req"><span class="muted">not yet</span> · <a href="#" role="button" onclick="askFor(this,'${esc(p.name)}');return false" title="Count a request for operators for ${esc(p.name)}">Request</a>${asked(reqN(p.name))}<span class="ts"></span></span>`}
+let TS=null; const loadTS=()=>TS??=new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';e.async=true;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+function askFor(a,name){const cell=a.closest('.req'),box=cell.querySelector('.ts'),p=C.terraform.top.find(x=>x.name===name)||{name,rank:'?'};
+  const done=(msg)=>{cell.innerHTML=msg+` · <a href="${reqUrl(p)}" target="_blank" rel="noopener">tell us more</a>`};
+  a.replaceWith(Object.assign(document.createElement('span'),{className:'muted',textContent:'checking…'}));
+  loadTS().then(()=>turnstile.render(box,{sitekey:REQ.siteKey,action:'provider-request',appearance:'interaction-only',size:'compact',
+    callback:token=>fetch('/api/provider-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider:name,token})})
+      .then(r=>r.json().then(j=>({ok:r.ok,j}))).then(({ok,j})=>{if(!ok) throw new Error(j.error||'refused');REQ.counts[j.provider]=j.count;
+        done(`<b>${j.added?'Requested':'Already requested'}</b>${asked(j.count)}`)}).catch(e=>done(`<span class="muted">not counted (${esc(e.message)})</span>`)),
+    'error-callback':()=>done('<span class="muted">the check did not load</span>')}))
+  .catch(()=>done('<span class="muted">the check did not load</span>'))}
 function numbers(){const T=C.terraform||{providers:{},top:[]};const byProv={};for(const [s,t] of Object.entries(T.providers)) byProv[t.name.toLowerCase()]=s;
-  // Utility providers (random, tls, null, …) are hidden unless asked for. Those the registry indexes
-  // an operator for (tls, random) link to it; the rest are not applicable, never "not yet".
-  const hid=p=>UTIL.test(p.name);
-  const keep=T.top.filter(p=>!hid(p)).slice(0,120), last=keep.length?keep[keep.length-1].rank:0;
-  const nUtil=T.top.filter(p=>hid(p)&&p.rank<=last).length, tail=SHOWUTIL?T.top.filter(p=>p.rank<=last):keep;
+  // Providers we will never build (registry.yaml not_requestable) are left out.
+  const NR=C.notRequestable||{}, hid=p=>p.name.toLowerCase() in NR;
+  const tail=T.top.filter(p=>!hid(p)).slice(0,120), last=tail.length?tail[tail.length-1].rank:0, left=T.top.filter(p=>hid(p)&&p.rank<=last);
   const rows=Object.entries(T.providers).filter(([s])=>C.providers[s].category!=='utility').sort((a,b)=>a[1].rank-b[1].rank), num=n=>n==null?'<span class="muted">—</span>':fmt(n), R='style="text-align:right"';
   return `<h1>Coverage</h1><div class="sub">How much of each provider has a Kubernetes kind: of its whole API where we count it, and of its Terraform provider's resources. The bar's colors say whose operator the kind comes from.</div>
   <div class="muted" style="margin-top:10px;font-size:13px">Rank, downloads (all time, CI runs included) and tier: the <a href="https://registry.terraform.io">Terraform Registry</a>${T.read?`, read ${esc(T.read)}`:''}. Stars: the GitHub stars of the Terraform provider's source repository (for example hashicorp/terraform-provider-aws), as the <a href="https://search.opentofu.org">OpenTofu Registry</a> shows them.</div>
@@ -358,8 +374,8 @@ function numbers(){const T=C.terraform||{providers:{},top:[]};const byProv={};fo
   <div class="muted" style="font-size:12.5px;margin-top:8px">${COVKEY} · hover a bar for the counts. API resources are counted for Google Cloud, AWS and Azure so far.</div>
   <h2>The long tail</h2><div class="sub" style="margin-bottom:10px">The Terraform Registry's most-downloaded providers. The ones in the registry link to it.</div>
   ${fbar('numbers','Filter Terraform providers')}
-  <label class="muted" style="font-size:13px;display:inline-flex;gap:6px;align-items:center;margin:0 0 10px"><input type="checkbox" ${SHOWUTIL?'checked':''} onchange="SHOWUTIL=this.checked;route()"> Show the ${nUtil} utility providers (random, tls, null, time, …)</label>
-  <table class="cov2"><tr><th ${R}>Rank</th><th>Terraform provider</th><th ${R}>Downloads</th><th ${R}><span title="GitHub stars of the Terraform provider's source repository">Stars<span class="src">TF provider repo</span></span></th><th>Tier</th><th>In the registry</th></tr>${tail.map(p=>{const s=byProv[p.name.toLowerCase()],u=hid(p);return `<tr data-f="${lc(p.name,p.description)}" data-tags="${s?'in':''}"${u?' class="muted"':''}><td ${R}>#${p.rank}</td><td>${tfeq(p.name)}${u?' '+badge('utility','plain'):''}<div class="muted" style="font-size:12px">${esc(p.description)}</div></td><td ${R}>${num(p.downloads)}</td><td ${R}>${num(p.stars)}</td><td>${esc(p.tier)}</td><td>${s?`<a href="${hrefOf('provider-'+s)}">${esc(PROV[s])}</a> · ${Math.round(100*T.providers[s].covered/T.providers[s].total)}%`:u?'<span class="muted" title="Plan-time machinery (triggers, local files, lookups): nothing in a cluster to reconcile">not applicable</span>':`<span class="muted">not yet</span> · <a href="${reqUrl(p)}" target="_blank" rel="noopener" title="Opens a GitHub issue asking for operators for ${esc(p.name)}">Request</a>`}</td></tr>`}).join('')}</table>`}
+  ${left.length?`<div class="muted" style="font-size:13px;margin:0 0 10px">Left out: ${left.map(p=>`<span title="${esc(NR[p.name.toLowerCase()])}">${esc(p.name)}</span>`).join(', ')}. Other providers' kinds cover them, or they have nothing in a cluster to reconcile.</div>`:''}
+  <table class="cov2"><tr><th ${R}>Rank</th><th>Terraform provider</th><th ${R}>Downloads</th><th ${R}><span title="GitHub stars of the Terraform provider's source repository">Stars<span class="src">TF provider repo</span></span></th><th>Tier</th><th>In the registry</th></tr>${tail.map(p=>{const s=byProv[p.name.toLowerCase()];return `<tr data-f="${lc(p.name,p.description)}" data-tags="${s?'in':''}"><td ${R}>#${p.rank}</td><td>${tfeq(p.name)}<div class="muted" style="font-size:12px">${esc(p.description)}</div></td><td ${R}>${num(p.downloads)}</td><td ${R}>${num(p.stars)}</td><td>${esc(p.tier)}</td><td>${s?`<a href="${hrefOf('provider-'+s)}">${esc(PROV[s])}</a> · ${Math.round(100*T.providers[s].covered/T.providers[s].total)}%`:reqCell(p)}</td></tr>`}).join('')}</table>`}
 
 // ---------------------------------------------------------------- search
 function search(q){

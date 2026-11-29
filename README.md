@@ -68,12 +68,60 @@ trigger runs it on every push to `main` that changes the server.
 | `list_operators` | every operator: provider, tier, publisher, version, GitHub stars, number of kinds |
 | `get_install` | one operator's install and credentials steps for a chosen variant, with placeholders and how to verify |
 | `get_package` | a catalog chart: its upstream module, kinds, values and outputs |
+| `get_provider_requests` | how many people asked for each Terraform provider the registry does not cover yet (hosted server only) |
 
 ```sh
 ./build.sh /tmp/krm-root site && go run ./cmd/mcp --site site
 go run ./cmd/mcp --url https://registry.highfivelabs.dev --http 8080   # as hosted, locally
 go test ./cmd/mcp   # the tools against cmd/mcp/testdata/site
 ```
+
+### Provider requests
+
+The Coverage page's long tail has a **Request** button on every Terraform
+provider the registry does not cover yet. One click counts one request, once
+per visitor and provider, after Cloudflare Turnstile checks that a person
+clicked. The counts pick which providers get operators next. The same server
+serves them (`cmd/mcp/requests.go`), at `/api/provider-requests` on the
+registry's host:
+
+| | |
+| --- | --- |
+| `GET /api/provider-requests` | `{"enabled", "siteKey", "counts": {"namespace/name": n}}` |
+| `POST /api/provider-requests` | `{"provider": "namespace/name", "token": "<Turnstile token>"}` → `{"provider", "count", "added"}` |
+
+A request counts only when Turnstile accepts the token for this host and the
+`provider-request` action, the provider is one the registry lists (and not
+one in `registry.yaml`'s `not_requestable`, which the long tail leaves out), the
+visitor hasn't asked for it before, and the instance's rate limits allow it
+(10 an hour per IP, 600 an hour in all). A visitor is an HMAC of the client
+IP and the provider under a secret salt. Nothing else about the person is
+stored, and the IP itself never is. Counts live in Firestore, which the
+server reaches through its REST API. If the feature is off, or the API can't
+be reached, the button opens a GitHub issue as before.
+
+| Variable | |
+| --- | --- |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET` | the Turnstile widget's keys. Without the secret, the feature is off |
+| `REQUEST_SALT` | the visitor HMAC's secret, at least 16 characters |
+| `REQUEST_HOSTS` | hostnames a token may come from (default `registry.highfivelabs.dev`) |
+| `FIRESTORE_DATABASE` | default `registry`; the project comes from the metadata server |
+| `REQUEST_STORE=memory` | keep counts in memory, for local runs |
+
+```mermaid
+flowchart LR
+  V[Visitor's browser<br/>Coverage page] -- "click: widget<br/>(script loads on click)" --> T[Cloudflare Turnstile]
+  V -- "POST /api/provider-requests<br/>provider + token" --> LB[registry.highfivelabs.dev<br/>load balancer]
+  LB -- "/api, /mcp" --> S[registry-mcp<br/>Cloud Run, cmd/mcp]
+  LB -- "everything else" --> B[(site bucket)]
+  S -- "siteverify<br/>(secret key)" --> T
+  S -- "commit: visitor doc (must not exist)<br/>+ count increment" --> F[(Firestore<br/>database registry)]
+  S -. "reads secrets" .-> SM[Secret Manager<br/>turnstile secret, salt]
+```
+
+Locally, Cloudflare's published test keys exercise the widget and the
+verification. Their tokens carry no action, so the server refuses them,
+which is correct.
 
 Each vendor repository also serves its own kinds in more depth (validate a
 manifest, dry-run it on the fake API): `go run ./cmd/mcp` there.
