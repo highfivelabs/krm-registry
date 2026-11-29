@@ -138,6 +138,9 @@ func TestListProviders(t *testing.T) {
 	}
 	g := byID["gitlab"]
 	eq(t, "gitlab kinds", g["kinds"], any(2.0))
+	eq(t, "gitlab group", g["group"], any("saas"))
+	eq(t, "cloudflare group", byID["cloudflare"]["group"], any("app-platform"))
+	eq(t, "gcp group title", byID["gcp"]["groupTitle"], any("Hyperscalers"))
 	if !slices.Contains(strs(g["operators"]), "gitlab-krm-extensions") {
 		t.Errorf("gitlab operators = %v", g["operators"])
 	}
