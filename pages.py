@@ -59,7 +59,7 @@ def pages(cat):
     prov = {s: v["title"] for s, v in cat["providers"].items()}
     ops = {op["id"]: op for op in cat["operators"]}
     yield "/", "KRM Registry", "Every cloud and vendor resource as a Kubernetes kind: the kinds, fields and tested examples of each operator, and which Terraform resources they stand in for.", "/llms.txt"
-    yield "/providers", T("Providers"), "Clouds and vendors, and how much of each API the operators' kinds cover.", None
+    yield "/providers", T("Providers"), "Every cloud, platform and vendor, by group, and how much of each API the operators' kinds cover.", None
     yield "/coverage", T("Coverage"), "How much of each provider's API and Terraform provider the kinds cover.", "/terraform/index.md"
     yield "/operators", T("Operators"), "Every operator the registry indexes: its provider, publisher, version and kinds.", "/operators/index.md"
     yield "/packages", T("Packages"), "Helm charts that port Terraform modules to kinds.", "/packages/index.md"

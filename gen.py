@@ -27,6 +27,17 @@ ROOT, OUT, LOCKF = sys.argv[1], sys.argv[2], sys.argv[3]
 LOCK = json.load(open(LOCKF))
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = config.load(os.path.join(ROOT, "src"), loader=L)  # registry.yaml + our repos' krm-registry.yaml
+
+
+def check_groups(cfg):
+    """Every provider names a group from registry.yaml's `groups`, and a known `services` rule."""
+    bad = []
+    for pid, pv in cfg["providers"].items():
+        if pv.get("group") not in cfg.get("groups", {}):
+            bad.append(f"provider {pid}: group {pv.get('group')!r} is not one of registry.yaml's groups")
+        if pv.get("services", "terraform") not in ("terraform", "api-group"):
+            bad.append(f"provider {pid}: services {pv['services']!r} is neither terraform nor api-group")
+    return bad
 for _p in CFG["operators"]:  # operators document the release the lock resolved
     _l = LOCK["operators"].get(_p["id"])
     if _l and _p["id"] != "ack":
@@ -410,7 +421,7 @@ def build():
                 k["readiness"] = ann["hfl.dev/readiness"]
             if prov.get("manages"):
                 k["manages"] = prov["manages"]
-            if CFG["providers"][prov["provider"]].get("category", "cloud") != "cloud":
+            if CFG["providers"][prov["provider"]].get("services", "terraform") != "api-group":
                 k["service"] = tf_area(prov["provider"], tfs[0]) if tfs else "other"
             if prov.get("service"):  # an operator whose kinds are one service (utility providers)
                 k["service"] = prov["service"]
@@ -681,7 +692,7 @@ def build():
         pv["apiCoverage"] = {"total": n("resources_total"), "official": n("resources_official"), "hfl": n("resources_ours_beyond"),
                              "of": a["of"], "url": f"{op['repo']}/blob/main/docs/coverage/README.md"}
         print(f"{pid}: API coverage {pv['apiCoverage']['official'] + pv['apiCoverage']['hfl']} of {pv['apiCoverage']['total']} resources", file=sys.stderr)
-    cat = {"terraform": terraform, "generated": os.environ.get("GEN_DATE", ""), "lock": {"aso": LOCK["operators"]["aso"]["tag"], "config-connector": LOCK["operators"]["config-connector"]["tag"]}, "providers": CFG["providers"], "operators": provs,
+    cat = {"terraform": terraform, "generated": os.environ.get("GEN_DATE", ""), "lock": {"aso": LOCK["operators"]["aso"]["tag"], "config-connector": LOCK["operators"]["config-connector"]["tag"]}, "groups": CFG["groups"], "providers": CFG["providers"], "operators": provs,
            "kinds": kinds, "charts": charts}
     nss = {p["id"]: p["namespace"] for p in provs}
     paths.qualify(kinds, nss)
@@ -690,7 +701,7 @@ def build():
         for k in ks:
             if k["id"] in qualified:
                 k["path"] = qualified[k["id"]]
-    bad = paths.check(CFG["providers"], provs, kinds, charts)
+    bad = paths.check(CFG["providers"], provs, kinds, charts) + check_groups(CFG)
     if bad:
         sys.exit("gen: the pages' paths (paths.py):\n  " + "\n  ".join(bad))
     write_json("data/catalog.json", cat)

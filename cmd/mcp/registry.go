@@ -110,15 +110,17 @@ type raw = json.RawMessage
 // runs in the cluster and serves a provider's kinds (Config Connector, ACK,
 // ASO, a vendor's operator, High Five Labs' operators).
 type catalog struct {
-	Providers providers  `json:"providers"`
-	Operators []operator `json:"operators"`
-	Kinds     []kind     `json:"kinds"`
-	Charts    []chart    `json:"charts"`
+	Groups    map[string]string `json:"groups"`
+	Providers providers         `json:"providers"`
+	Operators []operator        `json:"operators"`
+	Kinds     []kind            `json:"kinds"`
+	Charts    []chart           `json:"charts"`
 }
 
 type providerInfo struct {
 	Title    raw `json:"title"`
 	Category raw `json:"category"`
+	Group    raw `json:"group"`
 }
 
 // providers keeps catalog.json's order, which list_providers answers in.
@@ -371,6 +373,8 @@ type providerOut struct {
 	ID        string         `json:"id"`
 	Title     raw            `json:"title"`
 	Category  raw            `json:"category"`
+	Group     raw            `json:"group"`
+	GroupName string         `json:"groupTitle,omitempty"`
 	Operators []string       `json:"operators"`
 	Kinds     int            `json:"kinds"`
 	Services  map[string]int `json:"services"` // marshals sorted by name
@@ -413,7 +417,9 @@ func (r *registry) listProviders() (any, error) {
 		if ids == nil {
 			ids = []string{}
 		}
-		out = append(out, providerOut{s.ID, s.Title, s.Category, ids, n, sv})
+		var g string
+		_ = json.Unmarshal(s.Group, &g)
+		out = append(out, providerOut{s.ID, s.Title, s.Category, s.Group, c.Groups[g], ids, n, sv})
 	}
 	return map[string]any{"providers": out}, nil
 }

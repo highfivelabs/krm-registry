@@ -11,43 +11,57 @@ schema: 1
 # counts; gen.py shows those totals as the provider's API coverage. `terraform` names its Terraform provider:
 # resolve.py reads its rank, downloads and resource list from the Terraform
 # Registry API, and the registry shows how much of it the kinds cover.
+#
+# `group` places the provider on the Providers and home pages, one section per
+# group in the order of `groups` below; `category` says what it does within
+# that (observability, identity, ...). `services: api-group` names a kind's
+# service after its API group, as the clouds' operators do; otherwise (the
+# default, `terraform`) after its Terraform type's area (gen.py tf_area).
+groups:
+  hyperscaler:     Hyperscalers
+  developer-cloud: Developer and regional clouds
+  gpu-cloud:       GPU and AI clouds
+  app-platform:    App and edge platforms
+  saas:            SaaS
+  utility:         Utilities
+
 providers:
-  gcp:        {title: Google Cloud, category: cloud, terraform: hashicorp/google,
+  gcp:        {title: Google Cloud, category: cloud, group: hyperscaler, services: api-group, terraform: hashicorp/google,
                api: {from: config-connector-extensions, of: "Google's API discovery documents (stable versions)"}}
-  aws:        {title: Amazon Web Services, category: cloud, terraform: hashicorp/aws,
+  aws:        {title: Amazon Web Services, category: cloud, group: hyperscaler, services: api-group, terraform: hashicorp/aws,
                api: {from: ack-extensions, of: "the CloudFormation resource schemas"}}
-  azure:      {title: Microsoft Azure, category: cloud, terraform: hashicorp/azurerm,
+  azure:      {title: Microsoft Azure, category: cloud, group: hyperscaler, services: api-group, terraform: hashicorp/azurerm,
                api: {from: aso-extensions, of: "the Azure Resource Manager OpenAPI specs"}}
-  datadog:    {title: Datadog, category: observability, terraform: DataDog/datadog}
-  github:     {title: GitHub, category: developer platform, terraform: integrations/github}
-  cloudflare: {title: Cloudflare, category: edge and DNS, terraform: cloudflare/cloudflare}
-  grafana:    {title: Grafana, category: observability, terraform: grafana/grafana}
-  gitlab:     {title: GitLab, category: developer platform, terraform: gitlabhq/gitlab}
-  vault:      {title: Vault, category: secrets, terraform: hashicorp/vault}
-  confluent:  {title: Confluent Cloud, category: data streaming, terraform: confluentinc/confluent,
+  datadog:    {title: Datadog, category: observability, group: saas, terraform: DataDog/datadog}
+  github:     {title: GitHub, category: developer platform, group: saas, terraform: integrations/github}
+  cloudflare: {title: Cloudflare, category: edge and DNS, group: app-platform, terraform: cloudflare/cloudflare}
+  grafana:    {title: Grafana, category: observability, group: saas, terraform: grafana/grafana}
+  gitlab:     {title: GitLab, category: developer platform, group: saas, terraform: gitlabhq/gitlab}
+  vault:      {title: Vault, category: secrets, group: saas, terraform: hashicorp/vault}
+  confluent:  {title: Confluent Cloud, category: data streaming, group: saas, terraform: confluentinc/confluent,
                notes: "Confluent for Kubernetes (CFK) manages topics, schemas, connectors, role bindings, cluster links and schema exporters, some of them on Confluent Cloud; it is not indexed here because its CRDs ship only in Confluent's Helm chart, not in a public repository."}
-  databricks: {title: Databricks, category: data platform, terraform: databricks/databricks,
+  databricks: {title: Databricks, category: data platform, group: saas, terraform: databricks/databricks,
                notes: "Databricks publishes no OpenAPI spec, so there is no generated operator yet; the community databricks-kube-operator covers jobs, repos, secrets and git credentials."}
-  pagerduty:  {title: PagerDuty, category: incident response, terraform: PagerDuty/pagerduty}
-  sentry:     {title: Sentry, category: observability, terraform: jianyuan/sentry,
+  pagerduty:  {title: PagerDuty, category: incident response, group: saas, terraform: PagerDuty/pagerduty}
+  sentry:     {title: Sentry, category: observability, group: saas, terraform: jianyuan/sentry,
                notes: "Sentry publishes no Kubernetes operator. Two community projects exist (jace-ys/sentry-operator, last updated 2021; sr/kube-sentry-controller, 2023) and cover only teams, projects and client keys; neither is indexed here."}
-  newrelic:   {title: New Relic, category: observability, terraform: newrelic/newrelic,
+  newrelic:   {title: New Relic, category: observability, group: saas, terraform: newrelic/newrelic,
                notes: "New Relic's configuration API is NerdGraph (GraphQL), which the REST runtime does not drive; its old Kubernetes operator (alert policies and conditions, v0.0.8) is unmaintained. Not covered yet."}
-  oci:        {title: Oracle Cloud, category: cloud, terraform: oracle/oci,
+  oci:        {title: Oracle Cloud, category: cloud, group: hyperscaler, services: api-group, terraform: oracle/oci,
                notes: "Oracle's OCI Service Operator is indexed at its latest tag. Its main branch carries 475 CRDs (about 320 Terraform resources' worth) not yet in a release."}
-  mongodbatlas: {title: MongoDB Atlas, category: database, terraform: mongodb/mongodbatlas}
-  okta:       {title: Okta, category: identity, terraform: okta/okta}
-  snowflake:  {title: Snowflake, category: data platform, terraform: snowflakedb/snowflake}
-  artifactory: {title: JFrog Artifactory, category: developer platform, terraform: jfrog/artifactory,
+  mongodbatlas: {title: MongoDB Atlas, category: database, group: saas, terraform: mongodb/mongodbatlas}
+  okta:       {title: Okta, category: identity, group: saas, terraform: okta/okta}
+  snowflake:  {title: Snowflake, category: data platform, group: saas, terraform: snowflakedb/snowflake}
+  artifactory: {title: JFrog Artifactory, category: developer platform, group: saas, terraform: jfrog/artifactory,
                notes: "JFrog publishes Crossplane providers (provider-artifactory: 214 kinds; also xray, project and platform) as images in its authenticated registry, with no public source; they are not indexed here. Nothing to extend: they cover nearly all of the Terraform provider."}
-  alicloud:   {title: Alibaba Cloud, category: cloud, terraform: aliyun/alicloud,
+  alicloud:   {title: Alibaba Cloud, category: cloud, group: hyperscaler, services: api-group, terraform: aliyun/alicloud,
                notes: "No Kubernetes operator manages Alibaba Cloud resources (ACK's own CRDs run in-cluster software), and the API is RPC-style with request signing, which the REST runtime does not drive. Not covered yet."}
   # Terraform's utility providers that have a real KRM counterpart: a controller that
   # keeps the generated value or certificate, which a Helm template cannot (it renders
   # anew each time). The others (null, time, local, external, http, archive, dns,
   # template, cloudinit) have no resource to reconcile and are not indexed.
-  tls:        {title: TLS certificates, category: utility, terraform: hashicorp/tls}
-  random:     {title: Random values, category: utility, terraform: hashicorp/random,
+  tls:        {title: TLS certificates, category: utility, group: utility, terraform: hashicorp/tls}
+  random:     {title: Random values, category: utility, group: utility, terraform: hashicorp/random,
                notes: "A generator makes a value only when an ExternalSecret references it (spec.dataFrom[].sourceRef.generatorRef), which writes it to a Secret. Set the ExternalSecret's refreshPolicy to CreatedOnce to keep it, as Terraform's random resources do."}
 
 # Terraform types each operator's kind stands in for (High Five Labs' generated
