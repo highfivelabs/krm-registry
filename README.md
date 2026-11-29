@@ -108,6 +108,17 @@ be reached, the button opens a GitHub issue as before.
 | `FIRESTORE_DATABASE` | default `registry`; the project comes from the metadata server |
 | `REQUEST_STORE=memory` | keep counts in memory, for local runs |
 
+```mermaid
+flowchart LR
+  V[Visitor's browser<br/>Coverage page] -- "click: widget<br/>(script loads on click)" --> T[Cloudflare Turnstile]
+  V -- "POST /api/provider-requests<br/>provider + token" --> LB[registry.highfivelabs.dev<br/>load balancer]
+  LB -- "/api, /mcp" --> S[registry-mcp<br/>Cloud Run, cmd/mcp]
+  LB -- "everything else" --> B[(site bucket)]
+  S -- "siteverify<br/>(secret key)" --> T
+  S -- "commit: visitor doc (must not exist)<br/>+ count increment" --> F[(Firestore<br/>database registry)]
+  S -. "reads secrets" .-> SM[Secret Manager<br/>turnstile secret, salt]
+```
+
 Locally, Cloudflare's published test keys exercise the widget and the
 verification. Their tokens carry no action, so the server refuses them,
 which is correct.
