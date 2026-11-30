@@ -8,13 +8,13 @@
 # tf-infra's (sites/registry); this only moves it to the new image.
 steps:
   - id: build
-    name: gcr.io/cloud-builders/docker
+    name: gcr.io/cloud-builders/docker@sha256:9204cf318cf3f461092572b5d92b0f9876cfcf681046352f8c086652836e3482
     args: ["build", "-t", "${_IMAGE}:${SHORT_SHA}", "-t", "${_IMAGE}:main", "."]
   - id: push
-    name: gcr.io/cloud-builders/docker
+    name: gcr.io/cloud-builders/docker@sha256:9204cf318cf3f461092572b5d92b0f9876cfcf681046352f8c086652836e3482
     args: ["push", "--all-tags", "${_IMAGE}"]
   - id: deploy
-    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim@sha256:58661d3e1ea51bdf05fb4cb536467f186dd14304eb128ea0a2184653b2dce548
     entrypoint: gcloud
     args: ["run", "services", "update", "${_SERVICE}", "--region", "${_REGION}", "--image", "${_IMAGE}:${SHORT_SHA}", "--quiet"]
 substitutions:
