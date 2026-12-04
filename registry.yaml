@@ -52,6 +52,8 @@ providers:
   mongodbatlas: {title: MongoDB Atlas, category: database, group: saas, terraform: mongodb/mongodbatlas}
   okta:       {title: Okta, category: identity, group: saas, terraform: okta/okta}
   snowflake:  {title: Snowflake, category: data platform, group: saas, terraform: snowflakedb/snowflake}
+  anthropic:  {title: Anthropic, category: AI platform, group: saas, terraform: anthropics/anthropic,
+               notes: "Anthropic publishes no Kubernetes operator. Its own Terraform provider manages Claude Platform organizations (workspaces, members, service accounts, groups, federation) and Claude Managed Agents."}
   artifactory: {title: JFrog Artifactory, category: developer platform, group: saas, terraform: jfrog/artifactory,
                notes: "JFrog publishes Crossplane providers (provider-artifactory: 214 kinds; also xray, project and platform) as images in its authenticated registry, with no public source; they are not indexed here. Nothing to extend: they cover nearly all of the Terraform provider."}
   alicloud:   {title: Alibaba Cloud, category: cloud, group: hyperscaler, services: api-group, terraform: aliyun/alicloud,
@@ -900,6 +902,17 @@ operators:
     version: main
     crds: [src/snowflake-krm-extensions/config/crds/*.yaml]
     group_suffix: .snowflake.hfl.dev
+
+  - id: anthropic-krm-extensions
+    title: anthropic-krm-extensions
+    provider: anthropic
+    publisher: High Five Labs
+    tier: hfl
+    manages: external-api
+    repo: https://github.com/highfivelabs/anthropic-krm-extensions
+    version: main
+    crds: [src/anthropic-krm-extensions/config/crds/*.yaml]
+    group_suffix: .anthropic.hfl.dev
 
 
   # Utility providers' operators (see providers: tls, random).
