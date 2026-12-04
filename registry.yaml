@@ -54,6 +54,14 @@ providers:
   snowflake:  {title: Snowflake, category: data platform, group: saas, terraform: snowflakedb/snowflake}
   anthropic:  {title: Anthropic, category: AI platform, group: saas, terraform: anthropics/anthropic,
                notes: "Anthropic publishes no Kubernetes operator. Its own Terraform provider manages Claude Platform organizations (workspaces, members, service accounts, groups, federation) and Claude Managed Agents."}
+  openai:     {title: OpenAI, category: AI platform, group: saas, terraform: openai/openai,
+               notes: "OpenAI publishes no Kubernetes operator. Its own Terraform provider manages the Administration API: projects and their users, service accounts, rate and spend limits, groups, roles, invites and workload identity federation."}
+  openrouter: {title: OpenRouter, category: AI platform, group: saas, terraform: openrouterteam/openrouter,
+               notes: "OpenRouter publishes no Kubernetes operator. Its Terraform provider manages API keys, guardrails and their policies, workspaces, BYOK keys and observability destinations."}
+  portkey:    {title: Portkey, category: AI platform, group: saas, terraform: portkey-ai/portkey,
+               notes: "Portkey publishes no Kubernetes operator. Its Terraform provider manages the AI gateway's workspaces, API keys, configs, integrations, guardrails, prompts and usage and rate limit policies."}
+  baseten:    {title: Baseten, category: AI platform, group: saas, terraform: basetenlabs/baseten,
+               notes: "Baseten publishes no Kubernetes operator. Its Terraform provider manages models (with their environments) and secrets."}
   artifactory: {title: JFrog Artifactory, category: developer platform, group: saas, terraform: jfrog/artifactory,
                notes: "JFrog publishes Crossplane providers (provider-artifactory: 214 kinds; also xray, project and platform) as images in its authenticated registry, with no public source; they are not indexed here. Nothing to extend: they cover nearly all of the Terraform provider."}
   alicloud:   {title: Alibaba Cloud, category: cloud, group: hyperscaler, services: api-group, terraform: aliyun/alicloud,
@@ -913,6 +921,50 @@ operators:
     version: main
     crds: [src/anthropic-krm-extensions/config/crds/*.yaml]
     group_suffix: .anthropic.hfl.dev
+
+  - id: openai-krm-extensions
+    title: openai-krm-extensions
+    provider: openai
+    publisher: High Five Labs
+    tier: hfl
+    manages: external-api
+    repo: https://github.com/highfivelabs/openai-krm-extensions
+    version: main
+    crds: [src/openai-krm-extensions/config/crds/*.yaml]
+    group_suffix: .openai.hfl.dev
+
+  - id: openrouter-krm-extensions
+    title: openrouter-krm-extensions
+    provider: openrouter
+    publisher: High Five Labs
+    tier: hfl
+    manages: external-api
+    repo: https://github.com/highfivelabs/openrouter-krm-extensions
+    version: main
+    crds: [src/openrouter-krm-extensions/config/crds/*.yaml]
+    group_suffix: .openrouter.hfl.dev
+
+  - id: portkey-krm-extensions
+    title: portkey-krm-extensions
+    provider: portkey
+    publisher: High Five Labs
+    tier: hfl
+    manages: external-api
+    repo: https://github.com/highfivelabs/portkey-krm-extensions
+    version: main
+    crds: [src/portkey-krm-extensions/config/crds/*.yaml]
+    group_suffix: .portkey.hfl.dev
+
+  - id: baseten-krm-extensions
+    title: baseten-krm-extensions
+    provider: baseten
+    publisher: High Five Labs
+    tier: hfl
+    manages: external-api
+    repo: https://github.com/highfivelabs/baseten-krm-extensions
+    version: main
+    crds: [src/baseten-krm-extensions/config/crds/*.yaml]
+    group_suffix: .baseten.hfl.dev
 
 
   # Utility providers' operators (see providers: tls, random).
