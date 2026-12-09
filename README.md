@@ -274,9 +274,17 @@ python3 pack.py site preview   # the bundled copy for hosts that cap file counts
 
 ## Terraform types to kinds
 
-[`terraform-kinds.json`](terraform-kinds.json) is the one machine-readable
-answer to "which KRM kind exists for this Terraform resource type". `gtfo` and
-its coverage benchmark (krm-packages) read a pinned copy. Regenerate it with
-`python3 terraform_kinds.py --repos .. --kcc <k8s-config-connector checkout>`;
-the file records the commits it was built from. It is never edited by hand: fix
-a wrong row in the repository it comes from.
+[`terraform-kinds.json`](terraform-kinds.json) is the one file consumers read to
+learn which KRM kind exists for a Terraform resource type: the kind pages here
+(`gen.py`), `gtfo` and its coverage benchmark (krm-packages, a pinned copy).
+
+```sh
+hack/fetch-upstream-crds.sh .. /tmp/upstream
+python3 terraform_kinds.py --repos .. --kcc /tmp/upstream/kcc --crds /tmp/upstream/crds
+python3 -m unittest test_terraform_kinds
+```
+
+A row lives where the kind is owned, and each row of the JSON names that file:
+the extension repository's ledger or report, or `terraform-map.yaml` for the
+operators we do not generate. Never edit the JSON. `stated` lists the rows two
+inputs still hold; `unverified` the rows naming a kind no CRD defines.
