@@ -271,3 +271,12 @@ pip install pyyaml
 ./build.sh /tmp/krm-root site && python3 -m http.server -d site 8000
 python3 pack.py site preview   # the bundled copy for hosts that cap file counts
 ```
+
+## Terraform types to kinds
+
+[`terraform-kinds.json`](terraform-kinds.json) is the one machine-readable
+answer to "which KRM kind exists for this Terraform resource type". `gtfo` and
+its coverage benchmark (krm-packages) read a pinned copy. Regenerate it with
+`python3 terraform_kinds.py --repos .. --kcc <k8s-config-connector checkout>`;
+the file records the commits it was built from. It is never edited by hand: fix
+a wrong row in the repository it comes from.
