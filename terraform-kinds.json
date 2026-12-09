@@ -8013,21 +8013,16 @@
   ],
   "azurerm_api_management_api": [
    {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "ApiResolver"
+    "owner": "aso",
+    "group": "apimanagement.azure.com",
+    "kind": "Api"
    }
   ],
   "azurerm_api_management_api_diagnostic": [
    {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceApiDiagnostic"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceDiagnostic"
+    "owner": "aso",
+    "group": "apimanagement.azure.com",
+    "kind": "Diagnostic"
    }
   ],
   "azurerm_api_management_api_operation": [
@@ -8035,11 +8030,6 @@
     "owner": "aso-extensions",
     "group": "apimanagement.azure.hfl.dev",
     "kind": "ApiOperation"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceApiOperation"
    }
   ],
   "azurerm_api_management_api_operation_tag": [
@@ -8047,11 +8037,6 @@
     "owner": "aso-extensions",
     "group": "apimanagement.azure.hfl.dev",
     "kind": "Tag"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceTag"
    }
   ],
   "azurerm_api_management_api_schema": [
@@ -8059,33 +8044,6 @@
     "owner": "aso-extensions",
     "group": "apimanagement.azure.hfl.dev",
     "kind": "ApiSchema"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceApiSchema"
-   }
-  ],
-  "azurerm_api_management_api_tag": [
-   {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "ProductApiLink"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "TagApiLink"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceProductApiLink"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceTagApiLink"
    }
   ],
   "azurerm_api_management_api_tag_description": [
@@ -8097,9 +8055,9 @@
   ],
   "azurerm_api_management_api_version_set": [
    {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceApiVersionSet"
+    "owner": "aso",
+    "group": "apimanagement.azure.com",
+    "kind": "ApiVersionSet"
    }
   ],
   "azurerm_api_management_authorization_server": [
@@ -8111,28 +8069,23 @@
   ],
   "azurerm_api_management_backend": [
    {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceBackend"
+    "owner": "aso",
+    "group": "apimanagement.azure.com",
+    "kind": "Backend"
    }
   ],
   "azurerm_api_management_certificate": [
    {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceCertificate"
+    "owner": "aso",
+    "group": "apimanagement.azure.com",
+    "kind": "Certificate"
    }
   ],
   "azurerm_api_management_diagnostic": [
    {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceApiDiagnostic"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceDiagnostic"
+    "owner": "aso",
+    "group": "apimanagement.azure.com",
+    "kind": "Diagnostic"
    }
   ],
   "azurerm_api_management_gateway": [
@@ -8161,18 +8114,13 @@
     "owner": "aso-extensions",
     "group": "apimanagement.azure.hfl.dev",
     "kind": "GlobalSchema"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceSchema"
    }
   ],
   "azurerm_api_management_group": [
    {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceGroup"
+    "owner": "aso",
+    "group": "apimanagement.azure.com",
+    "kind": "Group"
    }
   ],
   "azurerm_api_management_identity_provider_aad": [
@@ -8184,16 +8132,16 @@
   ],
   "azurerm_api_management_logger": [
    {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceLogger"
+    "owner": "aso",
+    "group": "apimanagement.azure.com",
+    "kind": "Logger"
    }
   ],
   "azurerm_api_management_named_value": [
    {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceNamedValue"
+    "owner": "aso",
+    "group": "apimanagement.azure.com",
+    "kind": "NamedValue"
    }
   ],
   "azurerm_api_management_openid_connect_provider": [
@@ -8205,16 +8153,16 @@
   ],
   "azurerm_api_management_policy_fragment": [
    {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspacePolicyFragment"
+    "owner": "aso",
+    "group": "apimanagement.azure.com",
+    "kind": "PolicyFragment"
    }
   ],
   "azurerm_api_management_product": [
    {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceProduct"
+    "owner": "aso",
+    "group": "apimanagement.azure.com",
+    "kind": "Product"
    }
   ],
   "azurerm_api_management_redis_cache": [
@@ -8243,11 +8191,6 @@
     "owner": "aso-extensions",
     "group": "apimanagement.azure.hfl.dev",
     "kind": "Tag"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "apimanagement.azure.hfl.dev",
-    "kind": "WorkspaceTag"
    }
   ],
   "azurerm_api_management_user": [
@@ -8297,16 +8240,6 @@
     "owner": "aso-extensions",
     "group": "web.azure.hfl.dev",
     "kind": "Certificate"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "web.azure.hfl.dev",
-    "kind": "SitesCertificate"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "web.azure.hfl.dev",
-    "kind": "SitesSlotsCertificate"
    }
   ],
   "azurerm_app_service_managed_certificate": [
@@ -8547,13 +8480,6 @@
     "kind": "ProfilesEndpoint"
    }
   ],
-  "azurerm_cdn_frontdoor_firewall_policy": [
-   {
-    "owner": "aso-extensions",
-    "group": "cdn.azure.hfl.dev",
-    "kind": "CdnWebApplicationFirewallPolicy"
-   }
-  ],
   "azurerm_cdn_frontdoor_profile": [
    {
     "owner": "aso",
@@ -8573,66 +8499,6 @@
     "owner": "aso",
     "group": "cognitiveservices.azure.com",
     "kind": "Account"
-   }
-  ],
-  "azurerm_cognitive_account_connection_account_key": [
-   {
-    "owner": "aso-extensions",
-    "group": "cognitiveservices.azure.hfl.dev",
-    "kind": "AccountsConnection"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "cognitiveservices.azure.hfl.dev",
-    "kind": "AccountsProjectsConnection"
-   }
-  ],
-  "azurerm_cognitive_account_connection_account_managed_identity": [
-   {
-    "owner": "aso-extensions",
-    "group": "cognitiveservices.azure.hfl.dev",
-    "kind": "AccountsConnection"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "cognitiveservices.azure.hfl.dev",
-    "kind": "AccountsProjectsConnection"
-   }
-  ],
-  "azurerm_cognitive_account_connection_api_key": [
-   {
-    "owner": "aso-extensions",
-    "group": "cognitiveservices.azure.hfl.dev",
-    "kind": "AccountsConnection"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "cognitiveservices.azure.hfl.dev",
-    "kind": "AccountsProjectsConnection"
-   }
-  ],
-  "azurerm_cognitive_account_connection_custom_keys": [
-   {
-    "owner": "aso-extensions",
-    "group": "cognitiveservices.azure.hfl.dev",
-    "kind": "AccountsConnection"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "cognitiveservices.azure.hfl.dev",
-    "kind": "AccountsProjectsConnection"
-   }
-  ],
-  "azurerm_cognitive_account_connection_entra_id": [
-   {
-    "owner": "aso-extensions",
-    "group": "cognitiveservices.azure.hfl.dev",
-    "kind": "AccountsConnection"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "cognitiveservices.azure.hfl.dev",
-    "kind": "AccountsProjectsConnection"
    }
   ],
   "azurerm_cognitive_account_customer_managed_key": [
@@ -8662,11 +8528,6 @@
     "owner": "aso-extensions",
     "group": "cognitiveservices.azure.hfl.dev",
     "kind": "AccountsRaiPolicy"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "cognitiveservices.azure.hfl.dev",
-    "kind": "RaiPolicy"
    }
   ],
   "azurerm_cognitive_deployment": [
@@ -8702,16 +8563,6 @@
     "owner": "aso-extensions",
     "group": "app.azure.hfl.dev",
     "kind": "ConnectedEnvironmentsCertificate"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "app.azure.hfl.dev",
-    "kind": "ManagedEnvironmentsCertificate"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "app.azure.hfl.dev",
-    "kind": "ManagedEnvironmentsManagedCertificate"
    }
   ],
   "azurerm_container_app_environment_dapr_component": [
@@ -8719,11 +8570,6 @@
     "owner": "aso-extensions",
     "group": "app.azure.hfl.dev",
     "kind": "ConnectedEnvironmentsDaprComponent"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "app.azure.hfl.dev",
-    "kind": "ManagedEnvironmentsDaprComponent"
    }
   ],
   "azurerm_container_app_environment_managed_certificate": [
@@ -9052,27 +8898,6 @@
     "kind": "FactoriesPipeline"
    }
   ],
-  "azurerm_data_factory_trigger_blob_event": [
-   {
-    "owner": "aso-extensions",
-    "group": "datafactory.azure.hfl.dev",
-    "kind": "FactoriesTrigger"
-   }
-  ],
-  "azurerm_data_factory_trigger_custom_event": [
-   {
-    "owner": "aso-extensions",
-    "group": "datafactory.azure.hfl.dev",
-    "kind": "FactoriesTrigger"
-   }
-  ],
-  "azurerm_data_factory_trigger_schedule": [
-   {
-    "owner": "aso-extensions",
-    "group": "datafactory.azure.hfl.dev",
-    "kind": "FactoriesTrigger"
-   }
-  ],
   "azurerm_data_protection_backup_vault": [
    {
     "owner": "aso",
@@ -9134,21 +8959,6 @@
     "owner": "aso-extensions",
     "group": "devtestlab.azure.hfl.dev",
     "kind": "LabsSchedule"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "devtestlab.azure.hfl.dev",
-    "kind": "LabsUsersServicefabricsSchedule"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "devtestlab.azure.hfl.dev",
-    "kind": "LabsVirtualmachinesSchedule"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "devtestlab.azure.hfl.dev",
-    "kind": "Schedule"
    }
   ],
   "azurerm_disk_access": [
@@ -9246,11 +9056,6 @@
    {
     "owner": "aso-extensions",
     "group": "eventgrid.azure.hfl.dev",
-    "kind": "PartnerTopicsEventSubscription"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "eventgrid.azure.hfl.dev",
     "kind": "SystemTopicsEventSubscription"
    }
   ],
@@ -9307,7 +9112,7 @@
    {
     "owner": "aso-extensions",
     "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
+    "kind": "ExpressRouteGateway"
    }
   ],
   "azurerm_express_route_port": [
@@ -9324,13 +9129,6 @@
     "kind": "FederatedIdentityCredential"
    }
   ],
-  "azurerm_firewall_network_rule_collection": [
-   {
-    "owner": "aso-extensions",
-    "group": "network.azure.hfl.dev",
-    "kind": "FirewallPoliciesRuleCollectionGroupDraft"
-   }
-  ],
   "azurerm_firewall_policy": [
    {
     "owner": "aso",
@@ -9343,11 +9141,6 @@
     "owner": "aso",
     "group": "network.azure.com",
     "kind": "FirewallPoliciesRuleCollectionGroup"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "network.azure.hfl.dev",
-    "kind": "FirewallPoliciesRuleCollectionGroupDraft"
    }
   ],
   "azurerm_gallery_application": [
@@ -9390,11 +9183,6 @@
     "owner": "aso",
     "group": "keyvault.azure.com",
     "kind": "VaultKey"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "keyvault.azure.hfl.dev",
-    "kind": "ManagedHSMsKey"
    }
   ],
   "azurerm_key_vault_managed_hardware_security_module": [
@@ -9612,13 +9400,6 @@
     "kind": "Cluster"
    }
   ],
-  "azurerm_log_analytics_data_export_rule": [
-   {
-    "owner": "aso-extensions",
-    "group": "operationalinsights.azure.hfl.dev",
-    "kind": "WorkspacesDataExport"
-   }
-  ],
   "azurerm_log_analytics_datasource_windows_event": [
    {
     "owner": "aso-extensions",
@@ -9659,13 +9440,6 @@
     "owner": "aso-extensions",
     "group": "operationalinsights.azure.hfl.dev",
     "kind": "QueryPacksQuery"
-   }
-  ],
-  "azurerm_log_analytics_saved_search": [
-   {
-    "owner": "aso-extensions",
-    "group": "operationalinsights.azure.hfl.dev",
-    "kind": "WorkspacesSavedSearch"
    }
   ],
   "azurerm_log_analytics_solution": [
@@ -9752,13 +9526,6 @@
     "kind": "ConfigurationAssignment"
    }
   ],
-  "azurerm_maintenance_assignment_virtual_machine_scale_set": [
-   {
-    "owner": "aso-extensions",
-    "group": "maintenance.azure.hfl.dev",
-    "kind": "ConfigurationAssignment"
-   }
-  ],
   "azurerm_maintenance_configuration": [
    {
     "owner": "aso-extensions",
@@ -9794,13 +9561,6 @@
     "kind": "PolicyAssignment"
    }
   ],
-  "azurerm_management_group_policy_exemption": [
-   {
-    "owner": "aso-extensions",
-    "group": "management.azure.hfl.dev",
-    "kind": "ManagementGroup"
-   }
-  ],
   "azurerm_management_group_policy_remediation": [
    {
     "owner": "aso-extensions",
@@ -9813,11 +9573,6 @@
     "owner": "aso-extensions",
     "group": "authorization.azure.hfl.dev",
     "kind": "PolicySetDefinition"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "management.azure.hfl.dev",
-    "kind": "ManagementGroup"
    }
   ],
   "azurerm_management_lock": [
@@ -9958,11 +9713,6 @@
     "owner": "aso",
     "group": "sql.azure.com",
     "kind": "ServersFirewallRule"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "dbforpostgresql.azure.hfl.dev",
-    "kind": "ServerGroupsv2FirewallRule"
    }
   ],
   "azurerm_mssql_job": [
@@ -9977,27 +9727,6 @@
     "owner": "aso-extensions",
     "group": "sql.azure.hfl.dev",
     "kind": "ServersJobAgent"
-   }
-  ],
-  "azurerm_mssql_job_credential": [
-   {
-    "owner": "aso-extensions",
-    "group": "sql.azure.hfl.dev",
-    "kind": "ServersJobAgent"
-   }
-  ],
-  "azurerm_mssql_job_schedule": [
-   {
-    "owner": "aso-extensions",
-    "group": "sql.azure.hfl.dev",
-    "kind": "ServersJobAgentsJob"
-   }
-  ],
-  "azurerm_mssql_job_target_group": [
-   {
-    "owner": "aso-extensions",
-    "group": "sql.azure.hfl.dev",
-    "kind": "ServersJobAgentsJob"
    }
   ],
   "azurerm_mssql_managed_instance": [
@@ -10018,11 +9747,6 @@
    {
     "owner": "aso-extensions",
     "group": "sql.azure.hfl.dev",
-    "kind": "ManagedInstancesDatabasesSecurityAlertPolicy"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "sql.azure.hfl.dev",
     "kind": "ManagedInstancesSecurityAlertPolicy"
    }
   ],
@@ -10034,11 +9758,6 @@
    }
   ],
   "azurerm_mssql_managed_instance_vulnerability_assessment": [
-   {
-    "owner": "aso-extensions",
-    "group": "sql.azure.hfl.dev",
-    "kind": "ManagedInstancesDatabasesVulnerabilityAssessment"
-   },
    {
     "owner": "aso-extensions",
     "group": "sql.azure.hfl.dev",
@@ -10120,13 +9839,6 @@
     "owner": "aso-extensions",
     "group": "netapp.azure.hfl.dev",
     "kind": "NetAppAccountsSnapshotPolicy"
-   }
-  ],
-  "azurerm_netapp_volume": [
-   {
-    "owner": "aso-extensions",
-    "group": "netapp.azure.hfl.dev",
-    "kind": "NetAppAccountsCapacityPoolsVolumesSnapshot"
    }
   ],
   "azurerm_netapp_volume_bucket": [
@@ -10379,13 +10091,6 @@
     "kind": "Namespace"
    }
   ],
-  "azurerm_point_to_site_vpn_gateway": [
-   {
-    "owner": "aso-extensions",
-    "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
-   }
-  ],
   "azurerm_policy_definition": [
    {
     "owner": "aso-extensions",
@@ -10440,11 +10145,6 @@
     "owner": "aso",
     "group": "dbforpostgresql.azure.com",
     "kind": "FlexibleServersFirewallRule"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "dbforpostgresql.azure.hfl.dev",
-    "kind": "ServerGroupsv2FirewallRule"
    }
   ],
   "azurerm_postgresql_flexible_server_virtual_endpoint": [
@@ -10459,11 +10159,6 @@
     "owner": "aso",
     "group": "network.azure.com",
     "kind": "DnsResolver"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "network.azure.hfl.dev",
-    "kind": "DnsResolverPoliciesVirtualNetworkLink"
    }
   ],
   "azurerm_private_dns_resolver_dns_forwarding_ruleset": [
@@ -10702,21 +10397,7 @@
    {
     "owner": "aso-extensions",
     "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
-   }
-  ],
-  "azurerm_route_server": [
-   {
-    "owner": "aso-extensions",
-    "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
-   }
-  ],
-  "azurerm_route_server_bgp_connection": [
-   {
-    "owner": "aso-extensions",
-    "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
+    "kind": "VirtualHubsRouteMap"
    }
   ],
   "azurerm_route_table": [
@@ -10929,13 +10610,6 @@
     "kind": "Watchlist"
    }
   ],
-  "azurerm_sentinel_watchlist_item": [
-   {
-    "owner": "aso-extensions",
-    "group": "securityinsights.azure.hfl.dev",
-    "kind": "Watchlist"
-   }
-  ],
   "azurerm_servicebus_namespace": [
    {
     "owner": "aso",
@@ -11024,11 +10698,6 @@
    {
     "owner": "aso-extensions",
     "group": "recoveryservices.azure.hfl.dev",
-    "kind": "VaultsReplicationFabric"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "recoveryservices.azure.hfl.dev",
     "kind": "VaultsReplicationRecoveryPlan"
    }
   ],
@@ -11041,8 +10710,8 @@
   ],
   "azurerm_snapshot": [
    {
-    "owner": "aso-extensions",
-    "group": "containerservice.azure.hfl.dev",
+    "owner": "aso",
+    "group": "compute.azure.com",
     "kind": "Snapshot"
    }
   ],
@@ -11111,9 +10780,9 @@
   ],
   "azurerm_subnet": [
    {
-    "owner": "aso-extensions",
-    "group": "network.azure.hfl.dev",
-    "kind": "NetworkManagersIpamPool"
+    "owner": "aso",
+    "group": "network.azure.com",
+    "kind": "VirtualNetworksSubnet"
    }
   ],
   "azurerm_subnet_route_table_association": [
@@ -11166,20 +10835,6 @@
     "kind": "TemplateDeployment"
    }
   ],
-  "azurerm_synapse_integration_runtime_azure": [
-   {
-    "owner": "aso-extensions",
-    "group": "synapse.azure.hfl.dev",
-    "kind": "WorkspacesIntegrationRuntime"
-   }
-  ],
-  "azurerm_synapse_integration_runtime_self_hosted": [
-   {
-    "owner": "aso-extensions",
-    "group": "synapse.azure.hfl.dev",
-    "kind": "WorkspacesIntegrationRuntime"
-   }
-  ],
   "azurerm_synapse_private_link_hub": [
    {
     "owner": "aso-extensions",
@@ -11187,31 +10842,14 @@
     "kind": "PrivateLinkHub"
    }
   ],
-  "azurerm_synapse_sql_pool_extended_auditing_policy": [
-   {
-    "owner": "aso-extensions",
-    "group": "synapse.azure.hfl.dev",
-    "kind": "WorkspacesSqlPoolsExtendedAuditingSetting"
-   }
-  ],
   "azurerm_synapse_sql_pool_security_alert_policy": [
    {
     "owner": "aso-extensions",
     "group": "synapse.azure.hfl.dev",
     "kind": "WorkspacesSecurityAlertPolicy"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "synapse.azure.hfl.dev",
-    "kind": "WorkspacesSqlPoolsSecurityAlertPolicy"
    }
   ],
   "azurerm_synapse_sql_pool_vulnerability_assessment": [
-   {
-    "owner": "aso-extensions",
-    "group": "synapse.azure.hfl.dev",
-    "kind": "WorkspacesSqlPoolsVulnerabilityAssessment"
-   },
    {
     "owner": "aso-extensions",
     "group": "synapse.azure.hfl.dev",
@@ -11257,7 +10895,7 @@
    {
     "owner": "aso-extensions",
     "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
+    "kind": "VirtualHub"
    }
   ],
   "azurerm_virtual_hub_bgp_connection": [
@@ -11267,39 +10905,18 @@
     "kind": "VirtualHubsBgpConnection"
    }
   ],
-  "azurerm_virtual_hub_connection": [
-   {
-    "owner": "aso-extensions",
-    "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
-   }
-  ],
-  "azurerm_virtual_hub_ip": [
-   {
-    "owner": "aso-extensions",
-    "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
-   }
-  ],
   "azurerm_virtual_hub_route_table": [
    {
     "owner": "aso-extensions",
     "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
-   }
-  ],
-  "azurerm_virtual_hub_route_table_route": [
-   {
-    "owner": "aso-extensions",
-    "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
+    "kind": "VirtualHubsRouteTable"
    }
   ],
   "azurerm_virtual_hub_routing_intent": [
    {
     "owner": "aso-extensions",
     "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
+    "kind": "VirtualHubsRoutingIntent"
    }
   ],
   "azurerm_virtual_hub_security_partner_provider": [
@@ -11355,21 +10972,6 @@
     "owner": "aso-extensions",
     "group": "compute.azure.hfl.dev",
     "kind": "VirtualMachinesRunCommand"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "compute.azure.hfl.dev",
-    "kind": "VirtualMachineScaleSetsVirtualMachinesDiagnosticRunCommand"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "compute.azure.hfl.dev",
-    "kind": "VirtualMachineScaleSetsVirtualMachinesRunCommand"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "compute.azure.hfl.dev",
-    "kind": "VirtualMachinesDiagnosticRunCommand"
    }
   ],
   "azurerm_virtual_machine_scale_set": [
@@ -11402,16 +11004,9 @@
   ],
   "azurerm_virtual_network_gateway": [
    {
-    "owner": "aso-extensions",
-    "group": "network.azure.hfl.dev",
-    "kind": "LocalNetworkGateway"
-   }
-  ],
-  "azurerm_virtual_network_gateway_connection": [
-   {
-    "owner": "aso-extensions",
-    "group": "network.azure.hfl.dev",
-    "kind": "LocalNetworkGateway"
+    "owner": "aso",
+    "group": "network.azure.com",
+    "kind": "VirtualNetworkGateway"
    }
   ],
   "azurerm_virtual_network_peering": [
@@ -11432,60 +11027,31 @@
    {
     "owner": "aso-extensions",
     "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
-   }
-  ],
-  "azurerm_vpn_gateway_connection": [
-   {
-    "owner": "aso-extensions",
-    "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
+    "kind": "VpnGateway"
    }
   ],
   "azurerm_vpn_gateway_nat_rule": [
    {
     "owner": "aso-extensions",
     "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
+    "kind": "VpnGatewaysNatRule"
    }
   ],
   "azurerm_vpn_server_configuration": [
    {
     "owner": "aso-extensions",
     "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
-   }
-  ],
-  "azurerm_vpn_server_configuration_policy_group": [
-   {
-    "owner": "aso-extensions",
-    "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
+    "kind": "VpnServerConfiguration"
    }
   ],
   "azurerm_vpn_site": [
    {
     "owner": "aso-extensions",
     "group": "network.azure.hfl.dev",
-    "kind": "VirtualWan"
+    "kind": "VpnSite"
    }
   ],
   "azurerm_web_pubsub_shared_private_link_resource": [
-   {
-    "owner": "aso-extensions",
-    "group": "signalrservice.azure.hfl.dev",
-    "kind": "SignalRReplicasSharedPrivateLinkResource"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "signalrservice.azure.hfl.dev",
-    "kind": "SignalRSharedPrivateLinkResource"
-   },
-   {
-    "owner": "aso-extensions",
-    "group": "signalrservice.azure.hfl.dev",
-    "kind": "WebPubSubReplicasSharedPrivateLinkResource"
-   },
    {
     "owner": "aso-extensions",
     "group": "signalrservice.azure.hfl.dev",

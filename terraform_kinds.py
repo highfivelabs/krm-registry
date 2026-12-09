@@ -238,7 +238,9 @@ def main():
     catalog(m, table(aso, "docs/coverage/catalog-azure.csv"), "resource_type",
             "aso", "{}.azure.com", "aso-extensions", "{}.azure.hfl.dev")
     for row in table(aso, "docs/coverage/upjet-checks.csv"):
-        if row["terraform"].startswith("azurerm_") and "/" in row["kind"]:
+        # Only where our kind's ID agrees with Upjet's for that type: other
+        # rows compare a kind with the nearest resource, not its own.
+        if (row["check"], row["result"]) == ("id", "agrees") and row["terraform"].startswith("azurerm_"):
             group, kind = row["kind"].split("/", 1)
             m.add(m.types, row["terraform"], "aso-extensions", group, kind)
     for row in table(aso, "docs/coverage/resources.csv"):
