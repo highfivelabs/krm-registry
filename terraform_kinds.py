@@ -96,6 +96,15 @@ def norm(s):
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
+def singular(s):
+    s = norm(s)
+    if s.endswith("ies"):
+        return s[:-3] + "y"
+    if s.endswith(("sses", "xes")):
+        return s[:-2]
+    return s[:-1] if s.endswith("s") and not s.endswith("ss") else s
+
+
 def crds(texts):
     """(group, kind, tf2crd) of each CRD."""
     for text in texts:
@@ -135,7 +144,7 @@ def named_azure(m):
     by_name = {}
     for arm, kinds in m.arm.items():
         parts = arm.split("/")[1:]
-        names = {norm(parts[-1])} | ({norm(parts[-2]) + norm(parts[-1])} if len(parts) > 1 else set())
+        names = {singular(parts[-1])} | ({singular(parts[-2]) + singular(parts[-1])} if len(parts) > 1 else set())
         for name in names:
             by_name.setdefault(name, []).append((len(parts), arm, kinds))
     return by_name
@@ -146,7 +155,7 @@ def azure(m, types):
     for t in types:
         if t in m.types or t in m.not_resources:
             continue
-        found = sorted(by_name.get(norm(t.removeprefix("azurerm_")), []))
+        found = sorted(by_name.get(singular(t.removeprefix("azurerm_")), []))
         if found:
             for e in found[0][2]:
                 m.add(m.types, t, e["owner"], e["group"], e["kind"])
@@ -166,8 +175,8 @@ def mapped(m, repo, official, official_domain, ours_domain):
     for t, resources in under.items():
         if t in known:
             continue
-        name = norm(t.split("_", 1)[1])
-        named = sorted((r for r in resources if name.endswith(norm(r[1].rsplit("/", 1)[-1]).rstrip("s"))),
+        name = singular(t.split("_", 1)[1])
+        named = sorted((r for r in resources if name.endswith(singular(r[1].rsplit("/", 1)[-1]))),
                        key=lambda r: (-len(r[1].rsplit("/", 1)[-1]), r[1].count("/")))
         best = named[0] if named else None
         row = kinds.get(best)

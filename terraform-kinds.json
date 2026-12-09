@@ -865,6 +865,13 @@
     "kind": "Type"
    }
   ],
+  "aws_arczonalshift_autoshift_observer_notification_status": [
+   {
+    "owner": "ack-extensions",
+    "group": "arczonalshift.cloudcontrol.aws.hfl.dev",
+    "kind": "AutoshiftObserverNotificationStatus"
+   }
+  ],
   "aws_arczonalshift_zonal_autoshift_configuration": [
    {
     "owner": "ack-extensions",
@@ -1069,6 +1076,13 @@
     "kind": "ApplicationInferenceProfile"
    }
   ],
+  "aws_bedrockagent_agent_alias": [
+   {
+    "owner": "ack-extensions",
+    "group": "bedrock.cloudcontrol.aws.hfl.dev",
+    "kind": "AgentAlias"
+   }
+  ],
   "aws_bedrockagent_data_source": [
    {
     "owner": "ack-extensions",
@@ -1130,6 +1144,13 @@
     "owner": "ack",
     "group": "bedrockagentcore.services.k8s.aws",
     "kind": "GatewayTarget"
+   }
+  ],
+  "aws_bedrockagentcore_harness": [
+   {
+    "owner": "ack",
+    "group": "bedrockagentcore.services.k8s.aws",
+    "kind": "Harness"
    }
   ],
   "aws_bedrockagentcore_memory": [
@@ -2675,6 +2696,13 @@
     "owner": "ack-extensions",
     "group": "ec2.cloudcontrol.aws.hfl.dev",
     "kind": "Snapshot"
+   }
+  ],
+  "aws_ebs_snapshot_block_public_access": [
+   {
+    "owner": "ack-extensions",
+    "group": "ec2.cloudcontrol.aws.hfl.dev",
+    "kind": "SnapshotBlockPublicAccess"
    }
   ],
   "aws_ebs_volume": [
@@ -5453,6 +5481,13 @@
     "kind": "Key"
    }
   ],
+  "aws_paymentcryptography_key_alias": [
+   {
+    "owner": "ack-extensions",
+    "group": "paymentcryptography.cloudcontrol.aws.hfl.dev",
+    "kind": "Alias"
+   }
+  ],
   "aws_pinpointsmsvoicev2_opt_out_list": [
    {
     "owner": "ack-extensions",
@@ -5549,6 +5584,20 @@
     "owner": "ack-extensions",
     "group": "qldb.cloudcontrol.aws.hfl.dev",
     "kind": "Stream"
+   }
+  ],
+  "aws_quicksight_analysis": [
+   {
+    "owner": "ack",
+    "group": "quicksight.services.k8s.aws",
+    "kind": "Analysis"
+   }
+  ],
+  "aws_quicksight_custom_permissions": [
+   {
+    "owner": "ack-extensions",
+    "group": "quicksight.cloudcontrol.aws.hfl.dev",
+    "kind": "CustomPermissions"
    }
   ],
   "aws_quicksight_dashboard": [
@@ -7448,6 +7497,13 @@
     "kind": "Workflow"
    }
   ],
+  "aws_uxc_account_customizations": [
+   {
+    "owner": "ack-extensions",
+    "group": "uxc.cloudcontrol.aws.hfl.dev",
+    "kind": "AccountCustomization"
+   }
+  ],
   "aws_verifiedaccess_endpoint": [
    {
     "owner": "ack-extensions",
@@ -7822,6 +7878,13 @@
     "kind": "LoggingConfiguration"
    }
   ],
+  "aws_workspaces_connection_alias": [
+   {
+    "owner": "ack-extensions",
+    "group": "workspaces.cloudcontrol.aws.hfl.dev",
+    "kind": "ConnectionAlias"
+   }
+  ],
   "aws_workspaces_directory": [
    {
     "owner": "ack-extensions",
@@ -7850,11 +7913,39 @@
     "kind": "Workspace"
    }
   ],
+  "aws_workspacesweb_browser_settings": [
+   {
+    "owner": "ack-extensions",
+    "group": "workspacesweb.cloudcontrol.aws.hfl.dev",
+    "kind": "BrowserSettings"
+   }
+  ],
+  "aws_workspacesweb_data_protection_settings": [
+   {
+    "owner": "ack-extensions",
+    "group": "workspacesweb.cloudcontrol.aws.hfl.dev",
+    "kind": "DataProtectionSettings"
+   }
+  ],
   "aws_workspacesweb_identity_provider": [
    {
     "owner": "ack-extensions",
     "group": "workspacesweb.cloudcontrol.aws.hfl.dev",
     "kind": "IdentityProvider"
+   }
+  ],
+  "aws_workspacesweb_ip_access_settings": [
+   {
+    "owner": "ack-extensions",
+    "group": "workspacesweb.cloudcontrol.aws.hfl.dev",
+    "kind": "IpAccessSettings"
+   }
+  ],
+  "aws_workspacesweb_network_settings": [
+   {
+    "owner": "ack-extensions",
+    "group": "workspacesweb.cloudcontrol.aws.hfl.dev",
+    "kind": "NetworkSettings"
    }
   ],
   "aws_workspacesweb_portal": [
@@ -7876,6 +7967,20 @@
     "owner": "ack-extensions",
     "group": "workspacesweb.cloudcontrol.aws.hfl.dev",
     "kind": "TrustStore"
+   }
+  ],
+  "aws_workspacesweb_user_access_logging_settings": [
+   {
+    "owner": "ack-extensions",
+    "group": "workspacesweb.cloudcontrol.aws.hfl.dev",
+    "kind": "UserAccessLoggingSettings"
+   }
+  ],
+  "aws_workspacesweb_user_settings": [
+   {
+    "owner": "ack-extensions",
+    "group": "workspacesweb.cloudcontrol.aws.hfl.dev",
+    "kind": "UserSettings"
    }
   ],
   "aws_xray_group": [
@@ -8035,6 +8140,13 @@
     "owner": "aso-extensions",
     "group": "apimanagement.azure.hfl.dev",
     "kind": "Gateway"
+   }
+  ],
+  "azurerm_api_management_gateway_certificate_authority": [
+   {
+    "owner": "aso",
+    "group": "apimanagement.azure.com",
+    "kind": "ServiceGatewayCertificateAuthority"
    }
   ],
   "azurerm_api_management_gateway_host_name_configuration": [
@@ -8782,6 +8894,13 @@
     "kind": "ScheduledAction"
    }
   ],
+  "azurerm_data_factory": [
+   {
+    "owner": "aso",
+    "group": "datafactory.azure.com",
+    "kind": "Factory"
+   }
+  ],
   "azurerm_data_factory_custom_dataset": [
    {
     "owner": "aso-extensions",
@@ -8968,6 +9087,13 @@
     "kind": "ResourceGuard"
    }
   ],
+  "azurerm_data_share": [
+   {
+    "owner": "aso-extensions",
+    "group": "storage.azure.hfl.dev",
+    "kind": "StorageAccountsDataShare"
+   }
+  ],
   "azurerm_dedicated_hardware_security_module": [
    {
     "owner": "aso-extensions",
@@ -8996,6 +9122,13 @@
     "kind": "Lab"
    }
   ],
+  "azurerm_dev_test_policy": [
+   {
+    "owner": "aso-extensions",
+    "group": "devtestlab.azure.hfl.dev",
+    "kind": "LabsPolicysetsPolicy"
+   }
+  ],
   "azurerm_dev_test_schedule": [
    {
     "owner": "aso-extensions",
@@ -9016,6 +9149,13 @@
     "owner": "aso-extensions",
     "group": "devtestlab.azure.hfl.dev",
     "kind": "Schedule"
+   }
+  ],
+  "azurerm_disk_access": [
+   {
+    "owner": "aso",
+    "group": "compute.azure.com",
+    "kind": "DiskAccess"
    }
   ],
   "azurerm_disk_encryption_set": [
@@ -9222,6 +9362,13 @@
     "owner": "aso",
     "group": "compute.azure.com",
     "kind": "Image"
+   }
+  ],
+  "azurerm_iot_security_solution": [
+   {
+    "owner": "aso-extensions",
+    "group": "security.azure.hfl.dev",
+    "kind": "IotSecuritySolution"
    }
   ],
   "azurerm_ip_group": [
@@ -9505,6 +9652,13 @@
     "owner": "aso-extensions",
     "group": "operationalinsights.azure.hfl.dev",
     "kind": "QueryPack"
+   }
+  ],
+  "azurerm_log_analytics_query_pack_query": [
+   {
+    "owner": "aso-extensions",
+    "group": "operationalinsights.azure.hfl.dev",
+    "kind": "QueryPacksQuery"
    }
   ],
   "azurerm_log_analytics_saved_search": [
@@ -10183,6 +10337,13 @@
     "kind": "NetworkSecurityPerimetersProfilesAccessRule"
    }
   ],
+  "azurerm_network_security_perimeter_profile": [
+   {
+    "owner": "aso-extensions",
+    "group": "network.azure.hfl.dev",
+    "kind": "NetworkSecurityPerimetersProfile"
+   }
+  ],
   "azurerm_network_security_rule": [
    {
     "owner": "aso",
@@ -10388,6 +10549,13 @@
     "owner": "aso",
     "group": "network.azure.com",
     "kind": "PublicIPAddress"
+   }
+  ],
+  "azurerm_public_ip_prefix": [
+   {
+    "owner": "aso",
+    "group": "network.azure.com",
+    "kind": "PublicIPPrefix"
    }
   ],
   "azurerm_purview_account": [
@@ -10810,11 +10978,25 @@
     "kind": "NamespacesTopic"
    }
   ],
+  "azurerm_signalr_shared_private_link_resource": [
+   {
+    "owner": "aso-extensions",
+    "group": "signalrservice.azure.hfl.dev",
+    "kind": "SignalRSharedPrivateLinkResource"
+   }
+  ],
   "azurerm_site_recovery_fabric": [
    {
     "owner": "aso-extensions",
     "group": "recoveryservices.azure.hfl.dev",
     "kind": "VaultsReplicationFabric"
+   }
+  ],
+  "azurerm_site_recovery_hyperv_replication_policy": [
+   {
+    "owner": "aso-extensions",
+    "group": "recoveryservices.azure.hfl.dev",
+    "kind": "VaultsReplicationPolicy"
    }
   ],
   "azurerm_site_recovery_protection_container": [
@@ -10850,6 +11032,13 @@
     "kind": "VaultsReplicationRecoveryPlan"
    }
   ],
+  "azurerm_site_recovery_vmware_replication_policy": [
+   {
+    "owner": "aso-extensions",
+    "group": "recoveryservices.azure.hfl.dev",
+    "kind": "VaultsReplicationPolicy"
+   }
+  ],
   "azurerm_snapshot": [
    {
     "owner": "aso-extensions",
@@ -10864,11 +11053,25 @@
     "kind": "SshPublicKey"
    }
   ],
+  "azurerm_storage_account": [
+   {
+    "owner": "aso",
+    "group": "storage.azure.com",
+    "kind": "StorageAccount"
+   }
+  ],
   "azurerm_storage_account_local_user": [
    {
     "owner": "aso-extensions",
     "group": "storage.azure.hfl.dev",
     "kind": "StorageAccountsLocalUser"
+   }
+  ],
+  "azurerm_storage_blob_inventory_policy": [
+   {
+    "owner": "aso-extensions",
+    "group": "storage.azure.hfl.dev",
+    "kind": "StorageAccountsInventoryPolicy"
    }
   ],
   "azurerm_storage_container_immutability_policy": [
@@ -10883,6 +11086,13 @@
     "owner": "aso-extensions",
     "group": "storage.azure.hfl.dev",
     "kind": "StorageAccountsEncryptionScope"
+   }
+  ],
+  "azurerm_storage_management_policy": [
+   {
+    "owner": "aso",
+    "group": "storage.azure.com",
+    "kind": "StorageAccountsManagementPolicy"
    }
   ],
   "azurerm_storage_queue": [
@@ -10919,6 +11129,13 @@
     "owner": "aso-extensions",
     "group": "network.azure.hfl.dev",
     "kind": "ServiceEndpointPolicy"
+   }
+  ],
+  "azurerm_subscription": [
+   {
+    "owner": "aso",
+    "group": "apimanagement.azure.com",
+    "kind": "Subscription"
    }
   ],
   "azurerm_subscription_policy_assignment": [
@@ -11043,6 +11260,13 @@
     "kind": "VirtualWan"
    }
   ],
+  "azurerm_virtual_hub_bgp_connection": [
+   {
+    "owner": "aso-extensions",
+    "group": "network.azure.hfl.dev",
+    "kind": "VirtualHubsBgpConnection"
+   }
+  ],
   "azurerm_virtual_hub_connection": [
    {
     "owner": "aso-extensions",
@@ -11083,6 +11307,18 @@
     "owner": "aso-extensions",
     "group": "network.azure.hfl.dev",
     "kind": "SecurityPartnerProvider"
+   }
+  ],
+  "azurerm_virtual_machine": [
+   {
+    "owner": "aso",
+    "group": "compute.azure.com",
+    "kind": "VirtualMachine"
+   },
+   {
+    "owner": "aso-extensions",
+    "group": "compute.azure.hfl.dev",
+    "kind": "VirtualMachine"
    }
   ],
   "azurerm_virtual_machine_data_disk_attachment": [
@@ -11155,6 +11391,13 @@
     "owner": "aso-extensions",
     "group": "network.azure.hfl.dev",
     "kind": "NetworkWatchersPacketCapture"
+   }
+  ],
+  "azurerm_virtual_network": [
+   {
+    "owner": "aso",
+    "group": "network.azure.com",
+    "kind": "VirtualNetwork"
    }
   ],
   "azurerm_virtual_network_gateway": [
@@ -17363,6 +17606,13 @@
     "kind": "BinaryAuthorizationAttestor"
    }
   ],
+  "google_blockchain_node_engine_blockchain_nodes": [
+   {
+    "owner": "config-connector",
+    "group": "blockchainnodeengine.cnrm.cloud.google.com",
+    "kind": "BlockchainNodeEngineBlockchainNode"
+   }
+  ],
   "google_certificate_manager_certificate": [
    {
     "owner": "config-connector",
@@ -19147,6 +19397,13 @@
     "kind": "DialogflowCXPage"
    }
   ],
+  "google_dialogflow_cx_security_settings": [
+   {
+    "owner": "config-connector",
+    "group": "dialogflow.cnrm.cloud.google.com",
+    "kind": "DialogflowSecuritySettings"
+   }
+  ],
   "google_dialogflow_cx_version": [
    {
     "owner": "config-connector-extensions",
@@ -20576,6 +20833,13 @@
     "kind": "NetworkServicesServiceBinding"
    }
   ],
+  "google_network_services_service_lb_policies": [
+   {
+    "owner": "config-connector",
+    "group": "networkservices.cnrm.cloud.google.com",
+    "kind": "NetworkServicesServiceLBPolicy"
+   }
+  ],
   "google_network_services_tcp_route": [
    {
     "owner": "config-connector",
@@ -20902,6 +21166,13 @@
     "kind": "SaaSServiceMgmtRolloutKind"
    }
   ],
+  "google_saas_runtime_saas": [
+   {
+    "owner": "config-connector",
+    "group": "saasservicemgmt.cnrm.cloud.google.com",
+    "kind": "SaaSServiceMgmtSaaS"
+   }
+  ],
   "google_saas_runtime_tenant": [
    {
     "owner": "config-connector",
@@ -21103,6 +21374,18 @@
    }
   ],
   "google_scc_v2_organization_scc_big_query_export": [
+   {
+    "owner": "config-connector",
+    "group": "securitycenter.cnrm.cloud.google.com",
+    "kind": "SecurityCenterBigQueryExport"
+   },
+   {
+    "owner": "config-connector-extensions",
+    "group": "securitycenter.gcp.hfl.dev",
+    "kind": "SecurityCenterBigQueryExport"
+   }
+  ],
+  "google_scc_v2_organization_scc_big_query_exports": [
    {
     "owner": "config-connector",
     "group": "securitycenter.cnrm.cloud.google.com",
