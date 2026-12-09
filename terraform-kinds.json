@@ -2404,7 +2404,8 @@
    {
     "owner": "ack",
     "group": "rds.services.k8s.aws",
-    "kind": "DBProxy"
+    "kind": "DBProxy",
+    "field": "spec.targetGroupSettings"
    }
   ],
   "aws_db_proxy_endpoint": [
@@ -6151,7 +6152,7 @@
     "owner": "ack",
     "group": "s3.services.k8s.aws",
     "kind": "Bucket",
-    "field": "spec"
+    "field": "spec.accelerateConfiguration"
    }
   ],
   "aws_s3_bucket_acl": [
@@ -6167,7 +6168,7 @@
     "owner": "ack",
     "group": "s3.services.k8s.aws",
     "kind": "Bucket",
-    "field": "spec"
+    "field": "spec.analyticsConfiguration"
    }
   ],
   "aws_s3_bucket_cors_configuration": [
@@ -6175,7 +6176,7 @@
     "owner": "ack",
     "group": "s3.services.k8s.aws",
     "kind": "Bucket",
-    "field": "spec"
+    "field": "spec.corsConfiguration"
    }
   ],
   "aws_s3_bucket_intelligent_tiering_configuration": [
@@ -6183,7 +6184,7 @@
     "owner": "ack",
     "group": "s3.services.k8s.aws",
     "kind": "Bucket",
-    "field": "spec"
+    "field": "spec.intelligentTieringConfiguration"
    }
   ],
   "aws_s3_bucket_inventory": [
@@ -6199,7 +6200,7 @@
     "owner": "ack",
     "group": "s3.services.k8s.aws",
     "kind": "Bucket",
-    "field": "spec"
+    "field": "spec.lifecycleConfiguration"
    }
   ],
   "aws_s3_bucket_logging": [
@@ -6215,7 +6216,7 @@
     "owner": "ack",
     "group": "s3.services.k8s.aws",
     "kind": "Bucket",
-    "field": "spec"
+    "field": "spec.metadataConfiguration"
    }
   ],
   "aws_s3_bucket_metric": [
@@ -6239,7 +6240,7 @@
     "owner": "ack",
     "group": "s3.services.k8s.aws",
     "kind": "Bucket",
-    "field": "spec"
+    "field": "spec.objectLockConfiguration"
    }
   ],
   "aws_s3_bucket_ownership_controls": [
@@ -6247,7 +6248,7 @@
     "owner": "ack",
     "group": "s3.services.k8s.aws",
     "kind": "Bucket",
-    "field": "spec"
+    "field": "spec.ownershipControls"
    }
   ],
   "aws_s3_bucket_policy": [
@@ -6263,7 +6264,7 @@
     "owner": "ack",
     "group": "s3.services.k8s.aws",
     "kind": "Bucket",
-    "field": "spec"
+    "field": "spec.publicAccessBlock"
    }
   ],
   "aws_s3_bucket_replication_configuration": [
@@ -6271,7 +6272,7 @@
     "owner": "ack",
     "group": "s3.services.k8s.aws",
     "kind": "Bucket",
-    "field": "spec"
+    "field": "spec.replicationConfiguration"
    }
   ],
   "aws_s3_bucket_request_payment_configuration": [
@@ -6279,7 +6280,7 @@
     "owner": "ack",
     "group": "s3.services.k8s.aws",
     "kind": "Bucket",
-    "field": "spec"
+    "field": "spec.requestPaymentConfiguration"
    }
   ],
   "aws_s3_bucket_server_side_encryption_configuration": [
@@ -6287,7 +6288,7 @@
     "owner": "ack",
     "group": "s3.services.k8s.aws",
     "kind": "Bucket",
-    "field": "spec"
+    "field": "spec.serverSideEncryptionConfiguration"
    }
   ],
   "aws_s3_bucket_versioning": [
@@ -6303,7 +6304,7 @@
     "owner": "ack",
     "group": "s3.services.k8s.aws",
     "kind": "Bucket",
-    "field": "spec"
+    "field": "spec.websiteConfiguration"
    }
   ],
   "aws_s3_directory_bucket": [

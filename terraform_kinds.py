@@ -87,8 +87,10 @@ def catalog(m, rows, type_column, official, official_group, repo, ours_group):
                 group = service
             else:
                 group = (ours_group if ours else official_group).format(service)
-            if note and note != "Cloud Control" and re.match(r"^[a-z]\w*$", note):
-                field = "spec." + note if field in (None, "spec") else field
+            # "spec (public access block)" is spec.publicAccessBlock.
+            if note and field in (None, "spec") and re.match(r"^[a-z][a-zA-Z0-9]*( [a-z0-9]+)*$", note):
+                words = note.split()
+                field = "spec." + words[0] + "".join(w.capitalize() for w in words[1:])
             m.add(m.types, t, repo if ours else official, group, kind, field)
 
 
