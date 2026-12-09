@@ -284,6 +284,10 @@ python3 terraform_kinds.py --repos .. --kcc /tmp/upstream/kcc --crds /tmp/upstre
 python3 -m unittest test_terraform_kinds
 ```
 
+The generator refuses to replace the file when an input it was built from is
+gone or many types would disappear (`--allow-loss` overrides), and `gen.py`
+fails when `terraform-map.yaml` was edited and the file not regenerated.
+
 A row lives where the kind is owned, and each row of the JSON names that file:
 the extension repository's ledger or report, or `terraform-map.yaml` for the
 operators we do not generate. Never edit the JSON. `stated` lists the rows two

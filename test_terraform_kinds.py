@@ -59,6 +59,9 @@ def world(root, order=1):
             # the catalog's service name is not the operator's group
             "aws_msk_configuration,1,ack,msk Configuration,",
             "aws_typo,1,ack,iam Nonesuch,",
+            # a service the catalog names by its API, and a kind two controllers have
+            "aws_msk_cluster,1,ack,msk Cluster,",
+            "aws_default_vpc,1,ack,s3 Bucket (adopted),",
             "aws_acm_certificate_validation,1,not-a-resource,,"),
         "cloudcontrol/zz_generated.upjet.csv": table(
             "type,kind,check,subject", "AWS::IAM::Role,Role.iam.cloudcontrol.aws.hfl.dev,entry,aws_iam_role",
@@ -90,6 +93,7 @@ def world(root, order=1):
         "zz_generated.report.md": "| Kind | API group | Terraform |\n| --- | --- | --- |\n"
                                   "| Repository | `repository.github.hfl.dev` | `github_repository` |\n",
         "config/crds/a.yaml": crd("repository.github.hfl.dev", "Repository"),
+        "config/crds/b.yaml": crd("actions.github.hfl.dev", "Secret").replace("spec:\n", "metadata:\n  annotations:\n    hfl.dev/terraform: github_secret\nspec:\n"),
     })
     kcc = repository(root, "kcc", {
         "config/servicemappings/rm.yaml": "spec:\n  resources: []\nmetadata:\n  name: resourcemanager.cnrm.cloud.google.com\n",
@@ -98,7 +102,7 @@ def world(root, order=1):
     upstream = root / "upstream"
     upstream.mkdir()
     (upstream / "ack.yaml").write_text("\n---\n".join(crd(f"{s}.services.k8s.aws", k) for s, k in
-                                                     (("iam", "Role"), ("s3", "Bucket"), ("kafka", "Configuration"))))
+                                                     (("iam", "Role"), ("s3", "Bucket"), ("kafka", "Configuration"), ("kafka", "Cluster"), ("eks", "Cluster"))))
     (upstream / "aso.yaml").write_text("\n---\n".join(crd(g, k) for g, k in
                                                      (("network.azure.com", "VirtualNetwork"), ("network.azure.com", "VirtualNetworksSubnet"),
                                                       ("authorization.azure.com", "RoleAssignment"))))
@@ -133,6 +137,22 @@ class Golden(unittest.TestCase):
     def test_many_to_one(self):
         for t, field in (("aws_s3_bucket_versioning", "spec.versioning"), ("aws_s3_bucket_public_access_block", "spec.publicAccessBlock")):
             self.assertEqual(kinds(self.out, t), [("ack", "s3.services.k8s.aws", "Bucket", field)])
+
+    def test_a_catalog_service_named_by_its_api(self):
+        self.assertEqual(kinds(self.out, "aws_msk_cluster"), [("ack", "kafka.services.k8s.aws", "Cluster", "")])
+
+    def test_a_note_that_is_no_field(self):
+        self.assertEqual(kinds(self.out, "aws_default_vpc"), [("ack", "s3.services.k8s.aws", "Bucket", "")])
+        self.assertEqual(self.out["types"]["aws_default_vpc"][0]["note"], "adopted")
+
+    def test_a_crd_annotation_is_a_row(self):
+        self.assertEqual(kinds(self.out, "github_secret"), [("github-krm-extensions", "actions.github.hfl.dev", "Secret", "")])
+
+    def test_a_lost_input_or_many_lost_types_are_not_written(self):
+        old = {"pins": {"a": "1", "gone": "2"}, "types": {f"t{i}": [] for i in range(100)}, "armTypes": {}}
+        why = tk.lost(old, {"pins": {"a": "1"}, "types": {}, "armTypes": {}})
+        self.assertEqual(len(why), 2, why)
+        self.assertEqual(tk.lost(old, old), [])
 
     def test_arm_types(self):
         self.assertEqual([e["kind"] for e in self.out["armTypes"]["microsoft.network/virtualnetworks/subnets"]], ["VirtualNetworksSubnet"])
@@ -171,6 +191,7 @@ class Committed(unittest.TestCase):
 
     def test_known_types(self):
         for t, kind in (("aws_iam_role", "Role"), ("aws_s3_bucket", "Bucket"), ("google_billing_budget", "BillingBudgetsBudget"),
+                        ("aws_msk_cluster", "Cluster"), ("aws_acm_certificate", "Certificate"),
                         ("azurerm_virtual_network", "VirtualNetwork"), ("azurerm_subnet", "VirtualNetworksSubnet")):
             self.assertIn(kind, [e["kind"] for e in self.out["types"][t]], t)
 
@@ -185,6 +206,7 @@ class Committed(unittest.TestCase):
         want = {owner: {name: list(dict.fromkeys(types)) for name, types in names.items() if types}
                 for owner, names in written.items() if names}
         self.assertEqual(tk.hand_map(self.out), want)
+        self.assertEqual(tk.stale(tk.hand_map(self.out), HERE / "terraform-map.yaml"), [])
 
 
 if __name__ == "__main__":

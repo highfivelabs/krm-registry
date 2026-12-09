@@ -84,6 +84,25 @@ def crds(text):
             yield group[1], kind[1]
 
 
+def annotated(text):
+    """(group, kind, types) of each CRD that names the Terraform types it
+    stands in for (hfl.dev/terraform), which gen.py puts on its kind page."""
+    for doc in re.split(r"(?m)^---\s*$", text):
+        types = re.search(r"(?m)^    hfl\.dev/terraform: (.+)$", doc)
+        if types:
+            for group, kind in crds(doc):
+                yield group, kind, re.findall(r"[a-z0-9]+_\w+", types[1])
+
+
+# The ACK controller a catalog means where it names a service by its AWS API.
+ACK_SERVICE = {"aps": "prometheusservice", "bedrockagentcore": "bedrockagentcorecontrol", "cassandra": "keyspaces",
+               "certificatemanager": "acm", "elasticloadbalancingv2": "elbv2", "events": "eventbridge",
+               "logs": "cloudwatchlogs", "msk": "kafka", "rbin": "recyclebin", "stepfunctions": "sfn"}
+
+# Words a catalog puts after a kind that are not a field of it.
+NOTES = {"adopted"}
+
+
 class Map:
     def __init__(self):
         # key -> (group, kind) -> (rank, field, source, owner, extra)
@@ -93,7 +112,9 @@ class Map:
         self.not_resources = set()
 
     def add(self, into, key, rank, source, owner, group, kind, field="", **extra):
-        if rank != INFERRED:
+        # A CRD's annotation is the kind itself, generated with its repository's
+        # report: not a second place the row is kept.
+        if rank != INFERRED and "/crds/" not in source:
             self.stated.setdefault((key, group, kind), set()).add(source)
         have = into.setdefault(key, {})
         # Hand rows name no group, so two operators' Cluster are two rows.
@@ -138,6 +159,9 @@ def catalog(m, rows, source, type_column, official, official_group, repo, ours_g
             else:
                 group = (ours_group if ours else official_group).format(service)
             # "spec (public access block)" is spec.publicAccessBlock.
+            if note in NOTES:
+                m.add(m.types, t, LEDGER, source, repo if ours else official, group, kind, field or "", note=note)
+                continue
             if note and field in (None, "spec") and re.match(r"^[a-z][a-zA-Z0-9]*( [a-z0-9]+)*$", note):
                 words = note.split()
                 field = "spec." + words[0] + "".join(w.capitalize() for w in words[1:])
@@ -192,12 +216,9 @@ def servicemappings(m, kcc):
             m.add(m.types, name, RECORD, "k8s-config-connector/config/servicemappings", "config-connector", group[1], kind)
 
 
-def vendor(m, repo_dir, pins):
+def vendor(m, repo_dir):
     owner = repo_dir.name
-    try:
-        paths = [p for p in files(repo_dir) if p.endswith("zz_generated.report.md")]
-    except subprocess.CalledProcessError:
-        return
+    paths = [p for p in files(repo_dir) if p.endswith("zz_generated.report.md")]
     for path in paths:
         header = None
         for line in show(repo_dir, path).splitlines():
@@ -213,8 +234,6 @@ def vendor(m, repo_dir, pins):
             row = dict(zip(header, cells))
             for t in re.findall(r"`([a-z0-9]+_\w+)`", row["Terraform"]):
                 m.add(m.types, t, RECORD, f"{owner}/{path}", owner, row["API group"].strip("`"), row["Kind"].strip("`"))
-    if paths:
-        pins[owner] = git(repo_dir, "rev-parse", "origin/main").strip()
 
 
 def hand(m, path):
@@ -306,6 +325,11 @@ def verify(into, known):
                 continue
             del rows[slot]
             if row[3] == "ack":
+                service = group.split(".")[0]
+                alias = f"{ACK_SERVICE.get(service, service)}.services.k8s.aws"
+                if (alias, kind) in known:
+                    rows.setdefault((alias, kind, ""), row)
+                    continue
                 near = sorted(g for g, k in known if k == kind and g.endswith(".services.k8s.aws"))
                 if len(near) == 1:
                     rows.setdefault((near[0], kind, ""), row)
@@ -338,19 +362,30 @@ def hand_map(out):
     return {owner: {name: [t for _, t in sorted(types)] for name, types in names.items()} for owner, names in found.items()}
 
 
+def stale(published, path):
+    """The operators whose rows in terraform-map.yaml are not the published
+    ones: the file was edited and the JSON not regenerated."""
+    with open(path) as f:
+        written = yaml.safe_load(f) or {}
+    want = {owner: {name: list(dict.fromkeys(types)) for name, types in names.items() if types}
+            for owner, names in written.items() if names}
+    return sorted(o for o in set(want) | set(published) if want.get(o) != published.get(o))
+
+
 def generate(repos, kcc, upstream, handmap):
     ack, aso, cce = (repos / r for r in ("ack-extensions", "aso-extensions", "config-connector-extensions"))
     pins = {repo.name: git(repo, "rev-parse", "origin/main").strip() for repo in (ack, aso, cce)}
     pins["k8s-config-connector"] = git(kcc, "rev-parse", "HEAD").strip()
     vendors = sorted(repos.glob("*-krm-extensions"))
 
-    ours = {}
+    ours, marked = {}, []
     for repo in (ack, aso, cce, *vendors):
-        try:
-            paths = [p for p in files(repo) if "/crds/" in "/" + p and p.endswith((".yaml", ".yml"))]
-        except subprocess.CalledProcessError:
-            continue
-        ours[repo.name] = {c for p in paths for c in crds(show(repo, p))}
+        ours[repo.name] = set()
+        for p in files(repo):
+            if "/crds/" in "/" + p and p.endswith((".yaml", ".yml")):
+                text = show(repo, p)
+                ours[repo.name] |= set(crds(text))
+                marked += [(repo.name, p, *a) for a in annotated(text)]
     kcc_kinds = {c for p in sorted((kcc / "config/crds/resources").glob("*.yaml")) for c in crds(p.read_text())}
     known = set(kcc_kinds).union(*ours.values())
     for root in upstream:
@@ -362,10 +397,17 @@ def generate(repos, kcc, upstream, handmap):
     ledgers(m, ack, aso, cce, ours, kcc_kinds)
     servicemappings(m, kcc)
     for repo in vendors:
-        vendor(m, repo, pins)
+        pins[repo.name] = git(repo, "rev-parse", "origin/main").strip()
+        vendor(m, repo)
+    for owner, p, group, kind, types in marked:
+        for t in types:
+            m.add(m.types, t, RECORD, f"{owner}/{p}", owner, group, kind)
     hand(m, handmap)
-    infer(m, ack, aso, cce, kcc_kinds, ours)
+    # Verified before inference, so a type whose only row is wrong is inferred
+    # like any other uncovered one.
     unverified = verify(m.types, known) + verify(m.arm, known)
+    infer(m, ack, aso, cce, kcc_kinds, ours)
+    unverified += verify(m.types, known)
     return {
         "about": "Generated by terraform_kinds.py; do not edit.",
         "pins": dict(sorted(pins.items())),
@@ -378,15 +420,31 @@ def generate(repos, kcc, upstream, handmap):
     }
 
 
+def lost(old, new):
+    """Why a new file must not replace the one there: an input it was built
+    from is gone, or many of its rows are."""
+    why = [f"{name} was an input and is not now" for name in sorted(set(old["pins"]) - set(new["pins"]))]
+    for table in ("types", "armTypes"):
+        gone = sorted(set(old[table]) - set(new[table]))
+        if len(gone) > max(5, len(old[table]) // 100):
+            why.append(f"{len(gone)} of {len(old[table])} {table} are gone, {', '.join(gone[:5])} among them")
+    return why
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--repos", required=True, type=Path)
     ap.add_argument("--kcc", required=True, type=Path)
-    ap.add_argument("--crds", action="append", type=Path, default=[], help="a directory of upstream operators' CRDs; repeatable")
+    ap.add_argument("--crds", action="append", type=Path, required=True, help="a directory of upstream operators' CRDs; repeatable")
     ap.add_argument("--hand", type=Path, default=HERE / "terraform-map.yaml")
     ap.add_argument("--out", type=Path, default=HERE / "terraform-kinds.json")
+    ap.add_argument("--allow-loss", action="store_true", help="write even though inputs or many types are gone")
     args = ap.parse_args(argv)
     out = generate(args.repos, args.kcc, args.crds, args.hand)
+    if args.out.exists() and not args.allow_loss:
+        why = lost(json.loads(args.out.read_text()), out)
+        if why:
+            sys.exit(f"{args.out.name} not written:\n  " + "\n  ".join(why) + "\n(--allow-loss writes it anyway)")
     args.out.write_text(json.dumps(out, indent=1) + "\n")
     print(f"{len(out['types'])} Terraform types, {len(out['armTypes'])} ARM types, "
           f"{len(out['unverified'])} rows without a CRD, {len(out['stated'])} stated twice", file=sys.stderr)

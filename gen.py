@@ -45,7 +45,12 @@ for _p in CFG["operators"]:  # operators document the release the lock resolved
         _p["version"], _p["commit"] = _l["tag"], _l.get("commit")
 # The one file of Terraform types and kinds (terraform_kinds.py); its rows from
 # terraform-map.yaml are the ones an operator's kind pages carry.
-TFMAP = terraform_kinds.hand_map(json.load(open(os.path.join(HERE, CFG.get("terraform_kinds", "terraform-kinds.json")))))
+with open(os.path.join(HERE, CFG.get("terraform_kinds", "terraform-kinds.json"))) as _f:
+    TFMAP = terraform_kinds.hand_map(json.load(_f))
+if os.path.exists(os.path.join(HERE, "terraform-map.yaml")):
+    _stale = terraform_kinds.stale(TFMAP, os.path.join(HERE, "terraform-map.yaml"))
+    if _stale:
+        sys.exit(f"terraform-kinds.json is older than terraform-map.yaml ({', '.join(_stale[:5])}): run terraform_kinds.py")
 TFLOCK = (LOCK.get("terraform") or {}).get("providers") or {}
 STARS = LOCK.get("stars") or {}
 
