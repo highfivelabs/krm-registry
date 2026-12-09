@@ -1100,28 +1100,28 @@
   "aws_bedrockagentcore_agent_runtime": [
    {
     "owner": "ack",
-    "group": "bedrockagentcore.services.k8s.aws",
+    "group": "bedrockagentcorecontrol.services.k8s.aws",
     "kind": "AgentRuntime"
    }
   ],
   "aws_bedrockagentcore_agent_runtime_endpoint": [
    {
     "owner": "ack",
-    "group": "bedrockagentcore.services.k8s.aws",
+    "group": "bedrockagentcorecontrol.services.k8s.aws",
     "kind": "AgentRuntimeEndpoint"
    }
   ],
   "aws_bedrockagentcore_api_key_credential_provider": [
    {
     "owner": "ack",
-    "group": "bedrockagentcore.services.k8s.aws",
+    "group": "bedrockagentcorecontrol.services.k8s.aws",
     "kind": "APIKeyCredentialProvider"
    }
   ],
   "aws_bedrockagentcore_browser_profile": [
    {
     "owner": "ack",
-    "group": "bedrockagentcore.services.k8s.aws",
+    "group": "bedrockagentcorecontrol.services.k8s.aws",
     "kind": "BrowserProfile"
    }
   ],
@@ -1135,28 +1135,28 @@
   "aws_bedrockagentcore_gateway": [
    {
     "owner": "ack",
-    "group": "bedrockagentcore.services.k8s.aws",
+    "group": "bedrockagentcorecontrol.services.k8s.aws",
     "kind": "Gateway"
    }
   ],
   "aws_bedrockagentcore_gateway_target": [
    {
     "owner": "ack",
-    "group": "bedrockagentcore.services.k8s.aws",
+    "group": "bedrockagentcorecontrol.services.k8s.aws",
     "kind": "GatewayTarget"
    }
   ],
   "aws_bedrockagentcore_harness": [
    {
     "owner": "ack",
-    "group": "bedrockagentcore.services.k8s.aws",
+    "group": "bedrockagentcorecontrol.services.k8s.aws",
     "kind": "Harness"
    }
   ],
   "aws_bedrockagentcore_memory": [
    {
     "owner": "ack",
-    "group": "bedrockagentcore.services.k8s.aws",
+    "group": "bedrockagentcorecontrol.services.k8s.aws",
     "kind": "Memory"
    }
   ],
@@ -1177,14 +1177,14 @@
   "aws_bedrockagentcore_policy": [
    {
     "owner": "ack",
-    "group": "bedrockagentcore.services.k8s.aws",
+    "group": "bedrockagentcorecontrol.services.k8s.aws",
     "kind": "Policy"
    }
   ],
   "aws_bedrockagentcore_policy_engine": [
    {
     "owner": "ack",
-    "group": "bedrockagentcore.services.k8s.aws",
+    "group": "bedrockagentcorecontrol.services.k8s.aws",
     "kind": "PolicyEngine"
    }
   ],
@@ -1198,7 +1198,7 @@
   "aws_bedrockagentcore_workload_identity": [
    {
     "owner": "ack",
-    "group": "bedrockagentcore.services.k8s.aws",
+    "group": "bedrockagentcorecontrol.services.k8s.aws",
     "kind": "WorkloadIdentity"
    }
   ],
@@ -1600,21 +1600,21 @@
   "aws_cloudwatch_log_delivery": [
    {
     "owner": "ack",
-    "group": "logs.services.k8s.aws",
+    "group": "cloudwatchlogs.services.k8s.aws",
     "kind": "Delivery"
    }
   ],
   "aws_cloudwatch_log_delivery_destination": [
    {
     "owner": "ack",
-    "group": "logs.services.k8s.aws",
+    "group": "cloudwatchlogs.services.k8s.aws",
     "kind": "DeliveryDestination"
    }
   ],
   "aws_cloudwatch_log_delivery_source": [
    {
     "owner": "ack",
-    "group": "logs.services.k8s.aws",
+    "group": "cloudwatchlogs.services.k8s.aws",
     "kind": "DeliverySource"
    }
   ],
@@ -1628,14 +1628,14 @@
   "aws_cloudwatch_log_group": [
    {
     "owner": "ack",
-    "group": "logs.services.k8s.aws",
+    "group": "cloudwatchlogs.services.k8s.aws",
     "kind": "LogGroup"
    }
   ],
   "aws_cloudwatch_log_resource_policy": [
    {
     "owner": "ack",
-    "group": "logs.services.k8s.aws",
+    "group": "cloudwatchlogs.services.k8s.aws",
     "kind": "ResourcePolicy"
    }
   ],
@@ -1901,7 +1901,7 @@
   "aws_cognito_managed_user_pool_client": [
    {
     "owner": "ack",
-    "group": "cognito.services.k8s.aws",
+    "group": "cognitoidentityprovider.services.k8s.aws",
     "kind": "UserPoolClient"
    }
   ],
@@ -1936,14 +1936,14 @@
   "aws_cognito_user_pool": [
    {
     "owner": "ack",
-    "group": "cognito.services.k8s.aws",
+    "group": "cognitoidentityprovider.services.k8s.aws",
     "kind": "UserPool"
    }
   ],
   "aws_cognito_user_pool_client": [
    {
     "owner": "ack",
-    "group": "cognito.services.k8s.aws",
+    "group": "cognitoidentityprovider.services.k8s.aws",
     "kind": "UserPoolClient"
    }
   ],
@@ -3336,7 +3336,7 @@
   "aws_elasticsearch_domain": [
    {
     "owner": "ack",
-    "group": "elasticsearch.services.k8s.aws",
+    "group": "elasticsearchservice.services.k8s.aws",
     "kind": "ElasticsearchDomain"
    }
   ],

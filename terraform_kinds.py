@@ -193,6 +193,25 @@ def mapped(m, repo, official, official_domain, ours_domain):
                 m.add(m.types, t, owner, group or f"{service}.{domain}", kind)
 
 
+def ack_groups(m, ack):
+    """A catalog names an ACK service by its API's name (logs), not always by
+    the operator's group (cloudwatchlogs). The CRDs the coverage report pins
+    say which groups there are."""
+    crds = re.findall(r"helm/crds/([a-z0-9]+)\.services\.k8s\.aws_([a-z0-9]+)\.yaml",
+                      show(ack, "docs/coverage/sources.yaml"))
+    for entries in m.types.values():
+        for e in entries:
+            service, _, domain = e["group"].partition(".")
+            if e["owner"] != "ack" or domain != "services.k8s.aws":
+                continue
+            k = e["kind"].lower()
+            plurals = {k + "s", k + "es", re.sub("y$", "ies", k), k}
+            have = {s for s, plural in crds if plural in plurals}
+            near = [s for s in have if service in s or s in service]
+            if service not in have and len(near) == 1:
+                e["group"] = f"{near[0]}.{domain}"
+
+
 def vendor(m, repo_dir):
     owner = repo_dir.name
     try:
@@ -264,6 +283,8 @@ def main():
     mapped(m, ack, "ack", "services.k8s.aws", "aws.hfl.dev")
     mapped(m, aso, "aso", "azure.com", "azure.hfl.dev")
     mapped(m, cce, "config-connector", "cnrm.cloud.google.com", "gcp.hfl.dev")
+
+    ack_groups(m, ack)
 
     for repo_dir in sorted(args.repos.glob("*-krm-extensions")):
         vendor(m, repo_dir)
