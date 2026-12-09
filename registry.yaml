@@ -99,7 +99,7 @@ not_requestable:
 
 # Terraform types each operator's kind stands in for (High Five Labs' generated
 # kinds carry theirs in the CRD's hfl.dev/terraform annotation).
-terraform_map: terraform-map.yaml
+terraform_kinds: terraform-kinds.json
 
 # An operator's `namespace` is its publisher in the registry's URLs
 # (/operators/<namespace>/<id>, and each kind under /<provider>/<service>/<namespace>/):

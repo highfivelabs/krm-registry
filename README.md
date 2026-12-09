@@ -271,3 +271,24 @@ pip install pyyaml
 ./build.sh /tmp/krm-root site && python3 -m http.server -d site 8000
 python3 pack.py site preview   # the bundled copy for hosts that cap file counts
 ```
+
+## Terraform types to kinds
+
+[`terraform-kinds.json`](terraform-kinds.json) is the one file consumers read to
+learn which KRM kind exists for a Terraform resource type: the kind pages here
+(`gen.py`), `gtfo` and its coverage benchmark (krm-packages, a pinned copy).
+
+```sh
+hack/fetch-upstream-crds.sh .. /tmp/upstream
+python3 terraform_kinds.py --repos .. --kcc /tmp/upstream/kcc --crds /tmp/upstream/crds
+python3 -m unittest test_terraform_kinds
+```
+
+The generator refuses to replace the file when an input it was built from is
+gone or many types would disappear (`--allow-loss` overrides), and `gen.py`
+fails when `terraform-map.yaml` was edited and the file not regenerated.
+
+A row lives where the kind is owned, and each row of the JSON names that file:
+the extension repository's ledger or report, or `terraform-map.yaml` for the
+operators we do not generate. Never edit the JSON. `stated` lists the rows two
+inputs still hold; `unverified` the rows naming a kind no CRD defines.
