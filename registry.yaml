@@ -128,6 +128,10 @@ operators:
     installs: config-connector
     repo: https://github.com/GoogleCloudPlatform/k8s-config-connector
     docs: https://docs.cloud.google.com/config-connector/docs/how-to/install-manually
+    # Parts we don't republish (factory docs/redistribution-audit.md): shown on the page.
+    listed_only: >-
+      We don't republish the operator image (it carries MPL and GPL licensed code) or
+      kubectl (GPL). Install them from Google's and Kubernetes' own registries.
     release: {gcs: configconnector-operator}            # the newest version folder
     source: {gcs: 'configconnector-operator/{tag}/release-bundle.tar.gz'}
     # Standard and Autopilot manifests carry the same CRDs; read one.
@@ -247,18 +251,15 @@ operators:
         oci: charts/config-connector
         note: &hfl-note >-
           One chart: Google's operator and its CRDs, unmodified, plus a ConfigConnector made from
-          values; the operator then installs Config Connector itself. The operator image is
-          Google's, copied by digest; the last two commands should print the same digest.
+          values; the operator then installs Config Connector itself. The operator image comes
+          from Google's registry (gcr.io) and the uninstall hook's kubectl from
+          registry.k8s.io, both pinned by digest.
           Uninstall with helm uninstall (a hook deletes the ConfigConnector first).
         steps: |
           helm install config-connector oci://cr.highfivelabs.dev/charts/config-connector \
-            --version {tag} \
+            --version {chart_version} \
             --namespace configconnector-operator-system --create-namespace \
             --set googleServiceAccount=config-connector@$PROJECT_ID.iam.gserviceaccount.com
-
-          # Same bytes as Google's release:
-          crane digest cr.highfivelabs.dev/upstream/config-connector/operator:{tag}
-          crane digest gcr.io/gke-release/cnrm/operator:{tag}
       - pick: {Method: High Five Labs chart, Cluster: GKE Autopilot}
         verify: |
           kubectl get configconnector configconnector.core.cnrm.cloud.google.com -o jsonpath='{.status.healthy}'
@@ -267,14 +268,10 @@ operators:
         note: *hfl-note
         steps: |
           helm install config-connector oci://cr.highfivelabs.dev/charts/config-connector \
-            --version {tag} \
+            --version {chart_version} \
             --namespace configconnector-operator-system --create-namespace \
             --set variant=autopilot \
             --set googleServiceAccount=config-connector@$PROJECT_ID.iam.gserviceaccount.com
-
-          # Same bytes as Google's release:
-          crane digest cr.highfivelabs.dev/upstream/config-connector/operator:{tag}
-          crane digest gcr.io/gke-release/cnrm/operator:{tag}
       - pick: {Method: High Five Labs chart, Cluster: Outside GKE}
         verify: |
           kubectl get configconnector configconnector.core.cnrm.cloud.google.com -o jsonpath='{.status.healthy}'
@@ -283,13 +280,9 @@ operators:
         note: *hfl-note
         steps: |
           helm install config-connector oci://cr.highfivelabs.dev/charts/config-connector \
-            --version {tag} \
+            --version {chart_version} \
             --namespace configconnector-operator-system --create-namespace \
             --set credentialSecretName=gcp-key
-
-          # Same bytes as Google's release:
-          crane digest cr.highfivelabs.dev/upstream/config-connector/operator:{tag}
-          crane digest gcr.io/gke-release/cnrm/operator:{tag}
       - pick: {Method: Google's manifests, Cluster: GKE Standard}
         verify: |
           kubectl get configconnector configconnector.core.cnrm.cloud.google.com -o jsonpath='{.status.healthy}'
