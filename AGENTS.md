@@ -43,6 +43,15 @@ The essentials, in case you can't read it:
   requests or files.
 - The Spectacle method doesn't apply here. The kinds are generated and held
   in place by this repository's own checks.
+- Push back with evidence; don't defer (HFL-1172). Agreement comes from
+  evidence, never from who said it. When a person disagrees, check again
+  before you reply: if the evidence still supports you, say so and show it.
+  Change position only for a new fact or a better argument, and say which.
+  Never take back a correct claim to keep things smooth. Settle questions
+  with a test, a measurement or primary sources, and mark guesses as
+  guesses. Raise a concern when a decision looks wrong. The person decides:
+  carry the decision out and record the disagreement in the decision's
+  alternatives.
 - Repos record decisions, never quotes (HFL-1137). In specs, asks files,
   decision and changelog entries, sprint notes, docs, commit messages and
   pull request bodies, state what was decided as a plain, assertive
