@@ -103,9 +103,16 @@ def oci_version(variant, tag):
     if variant.get("version"):
         return variant["version"].replace("{tag}", tag or "").replace("{version}", chart_version(tag))
     if tag:
-        return chart_version(tag)
+        return packaged(chart_version(tag), oci_tags(variant["oci"]))
     rel = [t for t in oci_tags(variant["oci"]) if re.match(r"^[0-9]+[.][0-9]+[.][0-9]+([-_][A-Za-z0-9.]+)?$", t)]
     return max(rel, key=lambda t: [int(x) if x.isdigit() else -1 for x in re.split(r"[.\-_]", t)]).replace("_", "+") if rel else None
+
+
+def packaged(version, tags):
+    """version, or our newest repackaging of it (X.Y.Z+hfl.N, stored as the tag
+    X.Y.Z_hfl.N): semver ignores the +hfl.N, so an install has to name it."""
+    ns = [int(m.group(1)) for t in tags if (m := re.fullmatch(re.escape(version) + r"_hfl[.]([0-9]+)", t))]
+    return f"{version}+hfl.{max(ns)}" if ns else version
 
 
 def gh(path):

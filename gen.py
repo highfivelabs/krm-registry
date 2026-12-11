@@ -222,15 +222,17 @@ def install_of(prov, key="install"):
     for v in prov.get(key) or []:
         t, ver = tag or "latest", re.search(r"[0-9]+[.][0-9]+[.][0-9]+[-+.A-Za-z0-9]*$", tag or "")
         ver = ver.group(0) if ver else t
+        chart = ver
         if v.get("oci"):
             pub = published.get(v["oci"])
             if not pub:
                 continue
-            ver = pub["version"]
+            ver, chart = (ver, pub["version"]) if tag else (pub["version"], pub["version"])
             t = t if tag else ver
         ctrls = sorted((c["repo"].removesuffix("-controller"), c["tag"].lstrip("v"))
                        for c in ((LOCK.get("providers") or {}).get(prov["id"]) or {}).get("controllers") or [] if c.get("tag"))
         fill = lambda x: (x or "").replace("{tag}", t).replace("{version}", ver).replace(
+            "{chart_version}", chart).replace(
             "{controllers}", "\n".join(f"{n} {cv}" for n, cv in ctrls)).replace("{ncontrollers}", str(len(ctrls))).strip()
         if "{controllers}" in v["steps"] and not ctrls:
             continue
@@ -655,7 +657,7 @@ def build():
     provs = []
     for p in CFG["operators"]:
         mine = [k for k in kinds if k["operator"] == p["id"]]
-        provs.append({"namespace": paths.namespace(p)} | {x: p.get(x) for x in ("id", "title", "provider", "publisher", "tier", "extends", "repo", "docs", "version", "commit", "manages", "installs")} |
+        provs.append({"namespace": paths.namespace(p)} | {x: p.get(x) for x in ("id", "title", "provider", "publisher", "tier", "extends", "repo", "docs", "version", "commit", "manages", "installs", "listed_only")} |
                      {"install": install_of(p), "credentials": install_of(p, "credentials"),
                       "pending": [v["oci"] for v in p.get("install") or [] if v.get("oci")
                                   and not ((LOCK.get("oci") or {}).get(p["id"]) or {}).get(v["oci"])] or None} |
