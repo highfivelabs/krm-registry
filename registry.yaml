@@ -62,6 +62,10 @@ providers:
                notes: "Portkey publishes no Kubernetes operator. Its Terraform provider manages the AI gateway's workspaces, API keys, configs, integrations, guardrails, prompts and usage and rate limit policies."}
   baseten:    {title: Baseten, category: AI platform, group: saas, terraform: basetenlabs/baseten,
                notes: "Baseten publishes no Kubernetes operator. Its Terraform provider manages models (with their environments) and secrets."}
+  hetzner:    {title: Hetzner, category: cloud, group: developer-cloud, terraform: hetznercloud/hcloud,
+               notes: "Hetzner publishes no Kubernetes operator for its Cloud resources; its cloud controller manager and CSI driver serve a cluster's own nodes, load balancers and volumes."}
+  scaleway:   {title: Scaleway, category: cloud, group: developer-cloud, terraform: scaleway/scaleway,
+               notes: "Scaleway's own Kubernetes operator is archived."}
   artifactory: {title: JFrog Artifactory, category: developer platform, group: saas, terraform: jfrog/artifactory,
                notes: "JFrog publishes Crossplane providers (provider-artifactory: 214 kinds; also xray, project and platform) as images in its authenticated registry, with no public source; they are not indexed here. Nothing to extend: they cover nearly all of the Terraform provider."}
   alicloud:   {title: Alibaba Cloud, category: cloud, group: hyperscaler, services: api-group, terraform: aliyun/alicloud,
@@ -958,6 +962,28 @@ operators:
     version: main
     crds: [src/baseten-krm-extensions/config/crds/*.yaml]
     group_suffix: .baseten.hfl.dev
+
+  - id: hetzner-krm-extensions
+    title: hetzner-krm-extensions
+    provider: hetzner
+    publisher: High Five Labs
+    tier: hfl
+    manages: external-api
+    repo: https://github.com/highfivelabs/hetzner-krm-extensions
+    version: main
+    crds: [src/hetzner-krm-extensions/config/crds/*.yaml]
+    group_suffix: .hetzner.hfl.dev
+
+  - id: scaleway-krm-extensions
+    title: scaleway-krm-extensions
+    provider: scaleway
+    publisher: High Five Labs
+    tier: hfl
+    manages: external-api
+    repo: https://github.com/highfivelabs/scaleway-krm-extensions
+    version: main
+    crds: [src/scaleway-krm-extensions/config/crds/*.yaml]
+    group_suffix: .scaleway.hfl.dev
 
 
   # Utility providers' operators (see providers: tls, random).
