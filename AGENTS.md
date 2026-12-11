@@ -29,6 +29,9 @@ The essentials, in case you can't read it:
 - Open pull requests as drafts. Mark one ready only when it's finished and
   green, and put it back in draft before pushing to it again. Ready is how
   you ask a person to look; never leave a PR in draft for someone's review.
+- Never put `[skip ci]` in a commit on a repository with required status
+  checks: the check never reports and the pull request can't merge. CI
+  skips what it can with its own path filter (HFL-1218).
 - A tab closes when its session has nothing to do. Finished: `coord
   release -complete`. Waiting only on a person: put the question on the
   Linear issue, then `coord handoff -reason blocked_on_human`. Either way,
