@@ -281,7 +281,7 @@ learn which KRM kind exists for a Terraform resource type: the kind pages here
 ```sh
 hack/fetch-upstream-crds.sh .. /tmp/upstream
 python3 terraform_kinds.py --repos .. --kcc /tmp/upstream/kcc --crds /tmp/upstream/crds
-python3 -m unittest test_terraform_kinds
+python3 -m unittest test_terraform_kinds test_resolve
 ```
 
 The generator refuses to replace the file when an input it was built from is

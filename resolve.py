@@ -187,6 +187,15 @@ def latest_gcs(bucket, pattern=r"^[0-9]+\.[0-9]+\.[0-9]+$"):
     return {"tag": v, "commit": None, "published": published, "via": f"gcs:{bucket}"}
 
 
+def newest_version(included):
+    """The highest released version, not the one published last: a provider may
+    still patch an older major version (Cloudflare's 4.x beside its 5.x)."""
+    def number(v):
+        m = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)", v["attributes"]["version"])
+        return tuple(map(int, m.groups())) if m else (-1,)
+    return max(included, key=lambda v: (number(v), v["attributes"]["published-at"]))
+
+
 def terraform_provider(name, top):
     """Rank, downloads, tier, source repository, latest version and resource list of a
     Terraform provider, as the Terraform Registry's API reports them."""
@@ -194,7 +203,7 @@ def terraform_provider(name, top):
     if p is None:
         return None
     d = get(f"https://registry.terraform.io/v2/providers/{p['id']}?include=provider-versions")
-    v = max(d["included"], key=lambda v: v["attributes"]["published-at"])
+    v = newest_version(d["included"])
     res, page = [], 1
     while True:
         q = urllib.parse.urlencode({"filter[provider-version]": v["id"], "filter[category]": "resources", "page[size]": 100, "page[number]": page})
